@@ -219,6 +219,37 @@ now in `/code-demos`. Originals at [this link](https://github.com/slds-lmu/lectu
 - Render all slides in a subchapter with margins: `make most`
 - Render all slides in a subchapter without margins: `make most-normargin`
 
+See also the documentation on setting up the `lecture_service` repo, which also aids you in installing R and LaTeX dependencies.
+
+### Using the cli `lecheck`
+
+The included command-line tool in `./inst/lecheck` can be used as well, if symlinked into your `$PATH.  
+It is still experimental and features can and will change.
+
+```{sh}
+./inst/lecheck --help
+```
+
+```sh
+# Compile all slides in the 'regularization' topic (in lecture_sl)
+lecheck compile -t regularization
+```
+
+```sh
+# Remove all LaTeX detritus and output PDF from all slides in the lecture.
+# Can also use 'sl' as 'lecture_' prefix is trimmed
+lecheck clean -l lecture_sl
+```
+
+```sh
+# Compile a single slide (from i2ml in this case)
+lecheck compile -s slides-regu-early-stopping
+
+# Compare against slides in slides-pdf
+lecheck compare -s slides-regu-early-stopping
+```
+
+Note that `lecheck` can only be run in the `lecture_service` directory which must contain the lecture repos.  
 
 ### Compiling the `all` slide
 
