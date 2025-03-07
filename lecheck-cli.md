@@ -32,11 +32,6 @@ lecheck compare -s slides-regu-early-stopping
 
 Note that `lecheck` can only be run in the `lecture_service` directory which must contain the lecture repos.  
 
-#### Compile `all` slides
-
-See [Teaching DevOps Wiki](https://github.com/slds-lmu/lecture_service/wiki).
-
-
 ## Slide Compilation & Checking
 
 If all required software is installed (see next section), you can run

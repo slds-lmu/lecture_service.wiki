@@ -1,5 +1,7 @@
 The service repo where you probably found this wiki.
 
+To set it up, start by cloning it locally:
+
 ```sh
 git clone --single-branch https://github.com/slds-lmu/lecture_service.git
 cd lecture_service
@@ -7,9 +9,12 @@ cd lecture_service
 
 ## Prerequisites
 
+The repo contains a `Makefile` for important functionality. 
+Run `make help` to see a list of options.
+
 Scripts to install R, LaTeX, and system dependencies are located in `scripts/`.
-This should work reproducibly on recent Ubuntu versions as it does on GitHub actions, but system tools will need special handling on other OSes.
-I have it running on macOS as well but have no test system to check a reproducible approach, and I have no idea how to make any of this work on Windows, sorry (maybe try WSL?).
+This should work reproducibly on recent Ubuntu versions as it does on GitHub actions, but some system tools will need special handling on other OSes.
+It also works on macOS, but for Windows specifically it is most likely only possible to work with this setup using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 ```sh
 # Install everything below
@@ -29,6 +34,8 @@ make install-service
 ```
 
 ## Additional Functionality 
+
+The service repo has grown additional functionality apart from slide-related things.
 
 ### Counting Files
 
