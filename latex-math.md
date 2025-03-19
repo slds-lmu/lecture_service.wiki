@@ -33,8 +33,8 @@ by looking at the rendered result in OL.
 4) Revert the local changes, either via `git reset --hard` or `git checkout main -- latex-math` on your local clone or by rejecting the tracked edits in OL. 
 5) Trigger the [GitHub Actions workflow](GitHub-Actions) to update `latex-math` in the lecture repo, 
 which will create a PR in your lecture repo (which upates the latex-math folder). The action will trigger
-   - a) if you press the "run workflow" button on GitHub
-   - b) if you push to the main/master branch (e.g. via OL sync)
-   - c) if you wait until 6:30 UTC when the cron timer hits
-6) _Optionally_ verify the slide checks under the PR created by the action.
-7) Merge the PR. NOW!
+   - a) (**preferred**) if you press the "run workflow" button on GitHub
+   - b) if you wait until 6:30 UTC when the cron timer hits
+   - c) if you push to the main/master branch (please avoid committing just to trigger a workflow alone!)
+1) _Optionally_ verify the slide checks under the PR created by the action.
+2) Merge the PR. NOW!
