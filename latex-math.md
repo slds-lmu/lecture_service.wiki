@@ -30,7 +30,7 @@ This means either:
 2) Check / preview slides, e.g. with the [lecheck](lecheck-cli) tool (`lecheck compile -l i2ml --preclean` for example) or 
 by looking at the rendered result in OL.
 3) Port relevant changes to `slds-lmu/latex-math` (via PR or directly)
-4) Revert the local changes, either via git on your local clone or by rejecting the tracked edits in OL. 
+4) Revert the local changes, either via `git reset --hard` or `git checkout main -- latex-math` on your local clone or by rejecting the tracked edits in OL. 
 5) Trigger the [GitHub Actions workflow](GitHub-Actions) to update `latex-math` in the lecture repo, 
 which will create a PR in your lecture repo (which upates the latex-math folder). The action will trigger
    a) if you press the "run workflow" button on GitHub
