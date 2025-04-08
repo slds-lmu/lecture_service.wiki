@@ -53,14 +53,9 @@ The figures should be saved by the script (using e.g. `ggsave()`).
 
 A general issue arising when using Overleaf and local commands is that on overleaf, figure paths are autocompleted relative to the project root, i.e. `slides/<topic>/figure_man/foo.pdf`, but for local compilation, it is necessary for paths to be relative to the `<slide-name>.tex` file, e.g. `figure_man/foo.pdf`.
 
-There is an [automated workflow](https://github.com/slds-lmu/lecture_service/blob/main/service/.github/workflows/fix-figure-paths.yaml) that checks and corrects for this installed in every lecture repo (ideally) using GitHub Actions.  
-It automatically creates a pull request to apply the fixes as needed..
-
-
-
 ## Working on Content
 
-There is a [lecture_style_guide](https://github.com/slds-lmu/lecture_style_guide) for LaTeX.
+Step 0: Familiarize yourself with the [style guide](Style-Guide-Slides.md) for LaTeX, which also covers topics like the preamble and title slide.
 
 - We write slides for beginners: keep it simple, keep it short
 - We try to keep slides modular: slidesets should represent about 15-20 minutes of material and be moderately self-contained.
@@ -78,44 +73,7 @@ There is a [lecture_style_guide](https://github.com/slds-lmu/lecture_style_guide
   - If you use Windows we recommend that you access make via the [Ubuntu bash](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV?hl=en-us&gl=US) (take a look at the installation tips).
 - We try to keep a "dependency graph" between slide sets up to date so that it's easier to keep track of
 what material needs to be understood before what else. Please do add appropriate `%! includes:`-comments in your slides to keep this up-to-date, see also `attic/slide-dependencies.R` and `slides/slide-dependencies.pdf`.
-- We recommend usage of `{tinytex}` (install via `tinytex::install_tinytex()`)
-- Use `make install` in the slides folder to automagically install **all** the `R` packages you'll need for the slides, demos and exercises. See also `attic/install.R`
 
-### Title Slide
-
-The title slide is defined by a macro `\titlemeta`, which looks as such:
-
-```latex
-\title{Introduction to Machine Learning}
-
-\begin{document}
-
-\titlemeta{% Chunk title (example: CART, Forests, Boosting, ...), can be empty
-  CART
-  }{% Lecture title  
-  Advantages \& Disadvantages
-  }{% Relative path  (to slide .tex) to title page image: Can be empty and must not start with slides/
-  figure_man/some_figure.pdf
-  }{% Learning goals
-    \item First learning goal
-    \item second learning goal
-}
-```
-
-This will take the title of the lecture (`\title{...}`) and the arguments of the macro to produce
-a title slide with headings as such:
-
-```
-Introduction to Machine Learning  
-
-CART  
-Advantages & Disadvantages
-```
-
-And a figure (left) next to the itemized list of learning goals (right).
-
-Other commands such as `\institute`, `\author` or `\date` are superfluous and ignored.
-Command `\lecture` and `\lecturechapter` are used within `\titlemeta`, so they should not be used in the `<slide-name>.tex` file.
 
 ### Cite button
 
