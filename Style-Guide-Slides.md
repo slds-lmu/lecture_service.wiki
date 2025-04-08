@@ -1,5 +1,3 @@
-# Slides (LaTeX)
-
 This document aims to serve as a style guide and best-practice reference
 for lecture slides following the I2ML archetype. Since there are
 approximately seven trillion ways of doing approximately the same thing
@@ -10,7 +8,8 @@ rules to follow to ensure slides remain somewhat maintainable.
 
 ## Global Rules
 
-Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not.
+- Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not.
+- Avoid indendation in most cases.
 
 
 
@@ -119,6 +118,7 @@ Framebreaks should be used sparingly where it makes sense to not just create add
 
 ## Graphics
 
+
 -  When you include a graphic generated from code, ensure that
 
     1.  you add a comment specifying which script creates it,
@@ -126,6 +126,8 @@ Framebreaks should be used sparingly where it makes sense to not just create add
 
     2.  the file name is ideally descriptive / standardized such that
         this comment is not necessary (preferred!)
+    
+    - Example: `bernoulli-loss.R` generates `bernoulli-loss.png`
 
 - Graphics should be included using a full `figure` environment, not just an `includegraphics` command. The size should be controlled relative to the `\textwidth`:
 
