@@ -133,10 +133,7 @@ Framebreaks should be used sparingly where it makes sense to not just create add
 
     ```latex
         \begin{figure}
-        \centering
             \includegraphics[width=0.5\textwidth]{figure/fig.png}
-            \caption{A figure caption}
-            \label{fig:good-figure-label}
         \end{figure}    
     ```
 
