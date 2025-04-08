@@ -10,16 +10,9 @@ rules to follow to ensure slides remain somewhat maintainable.
 
 ## Global Rules
 
-1.  Keep within a maximum line width of 120 characters. 121 might be
-    acceptable, 200 is not.
+Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not.
 
-2.  When you include a graphic generated from code, ensure that
 
-    1.  you add a comment specifying which script creates it,
-        however...
-
-    2.  the file name is ideally descriptive / standardized such that
-        this comment is not necessary (preferred!)
 
 ## Preamble
 
@@ -109,7 +102,7 @@ Framebreaks should be used sparingly where it makes sense to not just create add
 4.  You can abbreviate words (mainly technical terms) if an intelligent
     person can guess the abbreviation.
 
-## Spacing and Layout {#sec:spacing-layout}
+## Spacing and Layout
 
 1.  `\vfill` exists to automatically keep elements spaced out vertically
     without requiring explicit units and should be the preferred option
@@ -126,39 +119,45 @@ Framebreaks should be used sparingly where it makes sense to not just create add
 
 ## Graphics
 
-Graphics should be included using a full `figure` environment, not just
-an `includegraphics` command. The size should be controlled relative to
-the `\textwidth`.
+-  When you include a graphic generated from code, ensure that
 
-    \begin{figure}
-    \centering
-        \includegraphics[width=0.5\textwidth]{figure/fig.png}
-        \caption{A figure caption}
-        \label{fig:good-figure-label}
-    \end{figure}    
+    1.  you add a comment specifying which script creates it,
+        however...
 
-A small set of custom macros to help with this is under works.
+    2.  the file name is ideally descriptive / standardized such that
+        this comment is not necessary (preferred!)
 
-**Importantly**, to ensure slides can compile both on Overleaf and locally via
-`Makefile`, figure paths **must** start *relative to the
-slide*.
+- Graphics should be included using a full `figure` environment, not just an `includegraphics` command. The size should be controlled relative to the `\textwidth`:
 
-- **Good**: `\includegraphics{figure_man/ridge-vs-sgd-path.png}`\
+    ```latex
+        \begin{figure}
+        \centering
+            \includegraphics[width=0.5\textwidth]{figure/fig.png}
+            \caption{A figure caption}
+            \label{fig:good-figure-label}
+        \end{figure}    
+    ```
 
-- **Bad**:
-  `\includegraphics{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
+  (A small set of custom macros to help with this is under works)
 
-Overleaf automatically tab-completes figure paths based on the project
-root, but when compiling locally, that option does not work (out of the
-box). 
+- **Importantly**, to ensure slides can compile both on Overleaf and locally, figure paths **must** start *relative to the
+slide*:
 
-If it is necessary to fix these file paths locally and one is ready to a) invoke `sed` b) confirm in a `diff` view that no damages was done:
+  - **Good**: `\includegraphics{figure_man/ridge-vs-sgd-path.png}`
 
-```sh
-sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
-```
+  - **Bad**:
+    `\includegraphics{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
 
-## Math {#sec:math}
+  - Overleaf automatically tab-completes figure paths based on the project root, but when compiling locally, that option does not work (out of the box).
+  -It is possible to fix these file paths locally from the repository root if one is ready to 
+    - a) invoke GNU `sed` 
+    - b) confirm in a `diff` view that no damages was done
+
+    ```sh
+    sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
+    ```
+
+## Math
 
 Math typesetting is aided by
 [`latex-math`](https://github.com/slds-lmu/latex-math), a modular
@@ -168,7 +167,7 @@ to type and consistent.
 In this wiki, [latex-math](latex-math.md) provides more technical information.
 
 
-### latex-math {#sec:latex-math}
+### latex-math
 
 Use `latex-math`. Familiarize yourself with its contents. Are you
 tempted to type `\sum\limits_{j=1}^p` to get $\sum\limits_{j=1}^p$? Use
