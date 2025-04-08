@@ -68,7 +68,7 @@ Keep it compact and do not include documentation comments:
 \titlemeta{Random Forest}{Bagging Ensembles}{
     figure_man/rf_majvot_averaging.png
 }{
-    \item Understand the basic idea of bagging
+    \item The basic idea of bagging
     \item ...
 }
 
