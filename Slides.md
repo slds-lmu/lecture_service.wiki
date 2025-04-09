@@ -1,15 +1,11 @@
-There are different approaches to slide compilation depending on the context, so we'll focus on different use cases:
 
-1) You are working on the slide content and want to preview your work
-2) You want to compile all slides in a given topic chunk
-3) You want to compile every slide in the lecture to update the "all" slideset.
+## Global Content Rules
 
-For the sake of clarity, slide hierarchies are denoted as such:
+- Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained
+- Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
+- You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
 
-`lecture_XYZ/<topic>/<slide-name>.tex`
-
-## Structure
-
+## File Structure
 
 **Slides** are located at
 
@@ -37,207 +33,221 @@ with the outputs located in
 slides/<topic>/figure/
 ```
 
-The script filename should make it obvious which figure it creates, and similarly the filename of the figure should match the script.
-The figures should be saved by the script (using e.g. `ggsave()`).
+## Preamble
 
-### Important files:
+Each slide starts with the following elements, in that order:
 
-- `tex.mk`: Used as `Makefile` in topic subdirectories. Used to render files for which the source has changed.
-  You can try it locally by editing a `.tex` file of a subchapter and then call `make most` in the `slides/<topic>` directory.
-- `R.mk`: Analogously, but this attempts to execute all `fig-*.R` scripts to recreate figures.
+1.  `\documentclass[11pt,compress,t,notes=noshow, xcolor=table]{beamer}`
 
+2.  Inclusion of the global preamble file in `style/preamble.tex`
 
-### Overleaf Integration
+3.  `latex-math` includes **as needed**. Do not include more than required.
 
-#### Figure paths
+4.  A `\title{}` command with the global lecture title. We may be able
+    to optimize this in the future, but currently it is necessary.
 
-A general issue arising when using Overleaf and local commands is that on overleaf, figure paths are autocompleted relative to the project root, i.e. `slides/<topic>/figure_man/foo.pdf`, but for local compilation, it is necessary for paths to be relative to the `<slide-name>.tex` file, e.g. `figure_man/foo.pdf`.
+5.  The obligatory `\begin{document}`
 
-## Working on Content
+6.  The `\titlemeta` macro for the title slide.
 
-Step 0: Familiarize yourself with the [style guide](Style-Guide-Slides.md) for LaTeX, which also covers topics like the preamble and title slide.
+Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 
-- We write slides for beginners: keep it simple, keep it short
-- We try to keep slides modular: slidesets should represent about 15-20 minutes of material and be moderately self-contained.
-- Don't put code on the slides, the theory is orthogonal to issues of implementation (... in theory..). Code is strictly for exercises/ practice sessions. 
-- Compiling the slides should be done via the **Makefile**.
-  - Before compiling anything, remove auxiliary files by running `make texclean` from within the corresponding folder.
-  - There are basically 3 use cases, for all of which you have the option to compile with or without a right-side **margin**. The margin is added when the slides are to be used in recording a video (the speaker's head will appear there). 
-  - Use case 1a: you want to **compile a single** PDF `<SLIDES>.tex`. Run `make <SLIDES>.pdf` (`make <SLIDES>-nomargin.pdf`) to compile with (without) margin.
-  - Use case 1b: you want to **copy a single** PDF to `slides-pdf`. Run `make copy F=<SLIDES>.pdf`.
-  - Use case 2a: you want to **compile all** PDFs in a folder. Run `make most` (`make most-nomargin`) to compile with (without) margin. 
-  - Use case 2b: you want to **copy all** PDFs to `slides-pdf`. Run `make copy-all`.
-  - Use case 3: you want to **compile and copy all** PDFs in a folder and update the corresponding files in `slides-pdf`. Run `make all` (`make all-nomargin`) to compile with (without) margin. This will automatically move a copy of the compiled PDFs to the `slides-pdf` directory. The [course website repository](https://github.com/teaching-data-science/intro2ml) links to `slides-pdf`, so make sure you only update the files in there if you want to release them on the website.
-  - Note that compiling without margin is handled by creating a temporary file signaling to remove the margin, so make sure to run `make texclean` after compiling for a clean slate. 
-  - You can remove all PDFs in a folder with `make clean`.
-  - If you use Windows we recommend that you access make via the [Ubuntu bash](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV?hl=en-us&gl=US) (take a look at the installation tips).
-- We try to keep a "dependency graph" between slide sets up to date so that it's easier to keep track of
-what material needs to be understood before what else. Please do add appropriate `%! includes:`-comments in your slides to keep this up-to-date, see also `attic/slide-dependencies.R` and `slides/slide-dependencies.pdf`.
+## The Title Slide
+
+The `\titlemeta` macro inserts the title slide with a standardized
+layout using fixed components in 4 positional arguments:
+
+1.  The lecture chunk title, e.g. \"CART\"
+
+2.  The title for this slide deck
+
+3.  Left: A figure
+
+4.  Right: An itemized list of learning goals 
 
 
-### Cite button
+Keep it compact and do not include documentation comments:
+
+```tex
+\documentclass[11pt,compress,t,notes=noshow, xcolor=table]{beamer}
+
+\input{../../style/preamble}
+\input{../../latex-math/basic-math.tex}
+\input{../../latex-math/basic-ml.tex}
+
+\title{Introduction to Machine Learning}
+
+\begin{document}
+
+\titlemeta{Random Forest}{Bagging Ensembles}{
+    figure_man/rf_majvot_averaging.png
+}{
+    \item The basic idea of bagging
+    \item ...
+}
+
+```
+
+Other commands such as `\institute`, `\author` or `\date` are superfluous and ignored, so they should be removed if present.
+Previously used commands such as `\lecture` and `lecturechapter` should also be removed if present, as their function is fulfilled via `\titlemeta`
+
+
+## Frames
+
+The `\vbframe` environment exists as shorthand for
+`\begin{frame}[containsverbatim,allowframebreaks]` and enables frames
+that work correctly even when containing `\begin{verbatim} ...` elements
+and allow breaking up the slide into multiple frames if
+needed using `\framebreak`.
+
+Framebreaks should be used sparingly where it makes sense to not just create additional slides with new/unique titles.
+
+### Regular Text Formatting
+
+- Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not
+- Avoid indendation in most cases.
+- Quote text using backticks and apostrophes ``` ``text'' ``` syntax to produce "text", rather than `"text"`. Use of `\enquote{}` from `csquotes` is not required in an English locale.
+- Do not end items in enumerate/itemize environments with commas or periods if you have short or half sentences in the enumeration. Use commas/periods if you REALLY need them e.g. when you have multiple sentences. A slide is NOT a paper.
+
+
+
+### Spacing and Layout
+
+1.  `\vfill` exists to automatically keep elements spaced out vertically
+    without requiring explicit units and should be the preferred option
+    for vertical spacing in most situations.
+
+2.  Use `\vspace{...}` sparingly **only if precise control is needed**, which is _rare_.
+
+3.  Macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and
+    `\vspace{1cm}` respectively. They should most likely be removed in favor of `\vfill`.
+
+
+## Custom Macros for Layout, Images, Citations
+
+As of early 2025, we introduced several LaTeX helper macros to aid with common layout requirements.
+They can be previewed in
+
+- the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-layout.pdf) 
+- with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-layout.tex)
+
+### `splitVXX` column layout helpers
+
+- Create two columns that are either **B**ottom, **C**entered, or **T**op aligned
+- `\splitVTT`: Both columns top-aligned
+- `\splitVCC`: Both columns centered
+- `\splitVBT`: Left column bottom-, right column top-aligned, 
+- `\splitV{left content}{right content}`: Creates two columns, by default with equal widths and top-aligned, an alias for `\splitVTT` 
+
+### Special cases for column layouts
+
+- `\splitVThree{A}{B}{C}` is like `\splitVTT` top-aligned but with 3 columns of equal width
+- `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
+
+
+- `\splitVCompact`: Like `\splitVTT`, but allows the specification of both volumn widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitVTT` however will always use the full available width.
+- `\twobytwo`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
+
+
+### Image helpers (`\image{L, R, C}`)
+
+Image helpers wrap `\includegraphics` and use `\textwidth` as default width with scaling relative to that
+
+- `\image{file.png}`: Full-width image and does not do any positional alignment
+- `\image[0.5]{file.png}`: Image is 50% of `\textwidth` 
+- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath
+
+Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
+
+- `\imageC{file.png}` creates horizontally centered image
+- `\imageL[.2]{file.png}` creates horizontally left-aligned image using 20% of the width
+- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY`
+
+
+### `\itemize` helpers
+
+- `\itemizeS`
+- `\itemizeM`
+- `\itemizeL`
+- `\itemizefill` automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
+
+### Citations (`\citelink`)
 
 The new cite button (as of 2024-05) is called `\citelink` and supersedes the old `\citebutton` command.
 
-In `<slide-name>.tex` files, use `\citelink{BIBREF}`, where `BIRBEF` must(!) be all-caps and a cite-key defined in a `references.bib`.
+- In `<slide-name>.tex` files, use `\citelink{BIBREF}`, where `BIRBEF` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
+- Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
 
-- Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`. 
-- Since biblatex/biber/latexmk will look for these files in the same directory as the .tex file, this is a hard requirement for now.
-
+<details>
+<summary>Technical note</summary>
 The preamble is set up such that package `biblatex` is only loaded if a `references.bib` is detected to avoid spurious errors.   
 Note that the `biber` command must be available in `$PATH` / by `latexmk` for this to work.  
 This should be the case ofr a normal LaTeX installation, but debugging is hard.
+</details>
 
-### Layout Helpers
-
-As of early 2025, we introduced several LaTeX helper macros to aid with common layout requirements
-
-- Column layout helpers
-  - `\splitV`: Creates two columns, by default with equal widths.
-  - `\splitVCentered`: Like `\splitV` but content is vertically centered. This is a dedicated macro as the additional complexity creates possibly undesired effects when used within other environments such as `itemize`.
-  - `\splitVCompact`: Like `\splitV`, but allows the specification of both volumn widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitV` however will always use the full available width.
-  - `\twobytwo`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
-- List helpers for `itemize`
-  - `\itemizeS`
-  - `\itemizeM`
-  - `\itemizeL`
-  - `\itemizefill` automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
-
-They can be previewed in the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-layout.pdf) and with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-layout.tex).
-
-### Figures
+## Figures
 
 - Figures not produced by us are added to the `figure-man` folder of the respective chapter
+-  When you include a graphic generated from code, ensure that
 
-- R-files which produce figures should be named `fig-*.R`
-  - The basic assumption is that you execute the R-files from the `rsrc` folder
-  - These figure producing R-files should save their respective figures to `../figure/`. From the name of the figure it should be clear which R-file produced it.
-  - If you create a new plot or change an existing plot, you need to commit your changes of the r-files as well as the corresponding pdf-files. This means in if you create a new plot, you will have to add the pdf-files with `git add -f *.pdf` since pdf-files are ignored in this repo by default.
-  - Utility functions used by more than one R-file should be exported to a separate R-file (also located in the respective rsrc folder)
-  - Heavy simulations should not be done in the figures producing R-files. Instead, we only load Rdata files which were produced by separate R-files (also located in the rsrc folder)
-- If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
-  1. Make sure you are in the folder that contains the `.tex`-files.
-  2. Run `make most`, which re-compiles all `.pdf`-files while creating a log of what files were used.
-  3. Run `../../scripts/check_files_used.sh figure unused slides-*.tex` to list all files in the `figure/`-folder that are unused.
-  4. Do the same for the `figure_man/`-folder: `../../scripts/check_files_used.sh figure_man unused slides-*.tex`.
-  5. Remove the unused files from git. The easiest way to do this is to use `git rm <file>`, but you can also delete the file first and then "add the deletion": `rm <file>` followed by `git add <the file that was deleted>`. You can then commit.
-  6. If you find that you deleted a file that should not have been deleted, you can retrieve it from the git history: [through the command line](https://stackoverflow.com/questions/7203515/how-to-find-a-deleted-file-in-the-project-commit-history) or by browsing the GitHub git history.
-  
+    - you add a comment specifying which script creates it, however...
+    - the file name is ideally descriptive / standardized such that this comment is not necessary (preferred!)
+    - Example: `bernoulli-loss.R` generates `bernoulli-loss.png`
 
-#### `vistool`
+- Graphics should be included using the aforementioned `\image` macros
+- Figure paths **must** start *relative to the slide* to make sure they compile locally:
+  - **DO**: `\image{figure_man/ridge-vs-sgd-path.png}`
+  - **DO NOT**: `\image{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
 
-[vistool](https://github.com/slds-lmu/vistool) is an R package developed specifically to provide figures for commonly needed contexts to avoid having to re-invent the same simulation / optimization wheel on a regular basis.
+<details>
+<summary>Technical explanation</summary>
 
-Before you start writing code for a figure in a lecture, ask yourself "can I use `vistool` for this?" first.
+Overleaf automatically tab-completes figure paths based on the project root, but when compiling locally, that does not work.
 
-#### Google Figures
-
-Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folders/1JVlK94X7-h1DNaUo-gxOvIyVZph42iHj)
-
-
-### Code Snippets
-
-- Please follow this [style guide](https://style.tidyverse.org)
-- We write code that is meant to be read/worked on by beginners: 
-   - simple and legible is better than complex and elegant
-   - add a lot of explanatory comments
-   - use base-R as much as possible
-   - choose variable names and code designs to maximize legibility and comprehension
-
-### Code Demos
-
-now in `/code-demos`. Originals at [this link](https://github.com/slds-lmu/lecture_intro_to_ml_notebooks)
-
-
-## Compilation
-
-### Workflows:
-
-- Edit files via Overleaf ("the prof workflow"), ensure changes are synced back to GitHub
-  - You can not run Makefiles on Overleaf
-  - All slides will be rendered with 16:9 speaker margin by default
-
-- Create a new subchapter for `<topic>`:
-  - Create the folder `slides/<topic>`
-  - Copy one of the makefiles `Makefile` from another subchapter (e.g. `all`)
-     - `slides/<topic>/Makefile` must contain `include ../tex.mk` and nothing else
-  - __Note__ that all pdfs in the subchapter directory are ignored. PDFs in the figure folder of a subchapter on the other hand are valid.
-- Locally render a subchapter:
-  - Change directory into the subchapter
-  - Run `make most`
-  - __Note__ that a latex distro must be installed (e.g. `texlive-full`, just `texlive` is not enough) and `latexmk`.
-    - For debian/ubuntu users call `sudo apt install -y texlive-full latexmk`, but this is needlessly heavy
-    - [The service repo at slds-lmu/lecture-service](https://github.com/slds-lmu/lecture_service/tree/main) has instructions to install only needed packages,
-      but `make install-tex` inside the service repo should be sufficient, assuming you have a working LaTeX installation via TinyTeX or TeXLive
-
-- Locally render one `.tex` file:
-  - Use `latexmk -pdf <slide-name>.tex` or your favorite editor.
-
-
-- Render all slides in a subchapter with margins: `make most`
-- Render all slides in a subchapter without margins: `make most-normargin`
-
-See also the documentation on setting up the `lecture_service` repo, which also aids you in installing R and LaTeX dependencies.
-
-### Using the cli `lecheck`
-
-The included command-line tool in `./inst/lecheck` can be used as well, if symlinked into your `$PATH.  
-It is still experimental and features can and will change.
-
-```{sh}
-./inst/lecheck --help
-```
+It is possible to fix these file paths locally from the repository root if one is ready to 
+  - a) invoke GNU `sed` 
+  - b) confirm in a `diff` view that no damages was done
 
 ```sh
-# Compile all slides in the 'regularization' topic (in lecture_sl)
-lecheck compile -t regularization
+sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
 ```
 
-```sh
-# Remove all LaTeX detritus and output PDF from all slides in the lecture.
-# Can also use 'sl' as 'lecture_' prefix is trimmed
-lecheck clean -l lecture_sl
-```
+</details>
 
-```sh
-# Compile a single slide (from i2ml in this case)
-lecheck compile -s slides-regu-early-stopping
+## Math
 
-# Compare against slides in slides-pdf
-lecheck compare -s slides-regu-early-stopping
-```
+Math typesetting is aided by [`latex-math`](https://github.com/slds-lmu/latex-math), a modular
+collection of commonly used macros to make commonly used notation easy
+to type and consistent.
 
-Note that `lecheck` can only be run in the `lecture_service` directory which must contain the lecture repos.  
+In this wiki, [latex-math](latex-math.md) provides more technical information.
 
-### Compiling the `all` slide
+-  Do not use `{ }` around single-character elements unless required:\
+    To display $e^x$, use `e^x` rather than `e^{x}`
 
-To compile all slides in a lecture in 16:9 and copy them to `slides-pdf`, Using `lecture_sl` as an example
+-  Use `$ ... $$` to denote display math [others disagree, we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to))
 
-```
-lecheck compile -l sl --preclean --pdf-copy
-```
+-  Do not mix English orthography and math formulas. An equation in
+    display math should not be ended with a `.` or other
+    punctuation --- place these outside the math environment, if
+    required at all.
 
-This compiles one-by one, emitting errors if they come up. Add `--background` to skip any error reporting and speed up the process.
+-  Matrix transposition is denoted using `^\top`, not `^T`:
+    $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than
+    $\left(\mathbf{X}^T \mathbf{X}\right)^{-1}$
 
-Afterwards the special `slides/all` slide set containing all slides combined can be compiled manually using the regular `Makefile`:
+-  For delimiters such as parentheses and vertical bars, the "simple" versions are preferred:
 
-```
-cd lecture_sl/slides/all
+   -  `(  )` $$( \sum_{i=1}^n x_i^2 + y_i^2 )$$  
 
-make most
-```
+    - `|  |` $$| \sum_{i=1}^n x_i^2 + y_i^2 |$$  
 
-This does not copy the `lecture_sl.pdf` file to `slides-pdf` yet, but `make all` would.
+    - `||  ||` $$|| \sum_{i=1}^n x_i^2 + y_i^2 ||$$  
 
-**Important**: For lectures like I2ML and SL, the `all`-slideset produces a PDF that is too large (>35MB) and breaks Overleaf integration. In these cases the PDF must be moved manually to the Google Drive SLDS folder (e.g. `Teaching/I2ML/slides_website` for I2ML and SL). Create a "view only" public share link to the course website where appropriate (see [here for I2ML and SL](https://github.com/slds-lmu/i2ml/blob/main/content/chapters/00_all/_index.md?plain=1))
+- If absolutely necessary, paired delimiters can be used:
 
-Alternatively, to create 4:3 slides (without margin):
+  -  `\left(  \right)` $$\left(\sum_{i=1}^n x_i^2 + y_i^2 \right)$$
 
-```sh
-lecheck compile -l sl --preclean --pdf-copy
+  -  `\lvert  \rvert` $$\lvert \sum_{i=1}^n x_i^2 + y_i^2 \rvert$$
 
-cd lecture_sl/slides/all
-make most-nomargin
-```
-
-Please note that this `all` slideset merely aggregates the existing PDFs, so if you want to change the margin setting you have to rerender *all* slides in the lecture (e.g. via `lecheck compile -l i2ml --preclean --no-margin` for all of I2ML)
+  -  `\lVert  \rVert` $$\lVert \sum_{i=1}^n x_i^2 + y_i^2 \rVert$$
