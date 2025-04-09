@@ -9,7 +9,6 @@ Also note that most actions can be triggered manually from the "Actions" menu on
 
 ![](img/actions-trigger.png)
 
-
 ## Updating `latex-math`
 
 Workflow file: `update-latex-math.yaml`
@@ -33,8 +32,16 @@ These workflows use the `lecture_service` repo fully by reproducibly cloning the
 
 ### Everything
 
-Workflow: `render-lecture-slide-status.yaml`
+- Workflow: `render-lecture-slide-status.yaml`
+- Goal: Check if all slides compile
+- Creates website pushed to GitHub Pages, see e.g. [here for I2ML](https://slds-lmu.github.io/lecture_i2ml/) (also linked from the lecture README)
+- Overview pages tabulates all slides and indicates whether they compile or not
+  - If they don't, it tries to show the salient error message from the log file
+  - Also links to rendered slide PDF, giving a live preview of the current slide
 
 ### In PRs
 
-Workflow: `pr-slide-check.yaml`
+- Workflow: `pr-slide-check.yaml`
+- Goal: Easily see if PR breaks one or many slides
+- Similar to previous workflow
+- Output is a simplified Markdown-only table that is attached as a comment on PRs

@@ -1,65 +1,94 @@
 
-The [lecture_service]() repo contains an R package and a companion command line tool `lecheck`, initially developed to check if slides are compiling correctly across all lectures.  
-It is quite generic and accodentally also included most functionality provided by the `Makefile` for slides.
+The [lecture_service](lecture_service.md) repo contains an R package and a companion command line tool `lecheck`, initially developed to check if slides are compiling correctly across all lectures.  
+It is quite generic and accidentally also included most functionality provided by the `Makefile` for slides.
 
-To use it, symlink `./inst/lecheck` into your `$PATH` either manually or [using the bundled R package `lese::install_lecheck()`](https://slds-lmu.github.io/lecture_service/reference/install_lecheck.html)
+- To use it, symlink `./inst/lecheck` into your `$PATH` either manually or [using the bundled R package `lese::install_lecheck()`](https://slds-lmu.github.io/lecture_service/reference/install_lecheck.html)
+- Note that it must be run from the root of `lecture_service` and assumes lecture repos are located there as well.
+- It is still experimental and features can and will change.
 
-
-It is still experimental and features can and will change.
 
 ```{sh}
-./inst/lecheck --help
+$ lecheck --help
+
+SLDS Lecture Checker.
+
+Usage:
+  lecheck [compile] [compare] [clean] [--lecture=<lc>] [--topic=<tc>] [--slide=<sn>] [--preclean] [--no-margin] [--background] [--pdf-copy] [--verbose]
+  lecheck compile [--pdf-copy] [--tinytex] [--background]
+  lecheck compare [--no-comparison-pdf] [--background]
+  lecheck clean [--background]
+  lecheck everything [--no-comparison-pdf] [--background]
+  lecheck list [--lecture=<lc>] [--topic=<tc>]
+  lecheck (-h | --help)
+  lecheck --version
+
+Example:
+  lecheck compile -l i2ml
+  lecheck compile -t cart
+  lecheck compare -s slides-basics-riskminimization
+  lecheck clean -l i2ml
+  lecheck list
+
+Options:
+  -h --help             Show this screen.
+  --version             Show version.
+  everything            Runs check_slides_many(), which saves results to a file rather than displaying them.
+  list                  List all lectures and topics found in this directory.
+  -l --lecture=<lc>     Lecture repository, e.g. "lecture_i2ml".
+                        Can be abbreviated (dropping "lecture_" prefix) [default: NULL].
+  -t --topic=<tc>       Lecture topic, e.g. "cart".
+                        Assumed to be unique across lectures.
+                        Takes precedence over --lecture [default: NULL].
+  -s --slide=<sn>       Slide name, e.g. slides-boosting-cwb-basics.
+                        No need for file extension etc. [default: NULL].
+                        Takes precedence over --lecture and --topic.
+  --no-margin           If set, compiles slides without speaker margin, i.e. 4:3 layout.
+  --pdf-copy            Copy rendered slides to slides-pdf/<slide-name>.tex.
+  --no-comparison-pdf   Do not render comparison PDFs to comparison/.
+  --preclean            Cleans up using `latexmk -C` before compilation.
+  --tinytex             Use TinyTex latexmk emulation to auto-install missing packages.
+  --background          Do not wait for compilation for status checks. Not applicable if --tinytex is used.
+                        Note that this still enumerates lectures and topics but omits status reports. 
+
 ```
 
+- Abbreviations can be used, i.e. `i2ml` rather than `lecture_i2ml`
+- The tool automatically identifies the correct topic assuming both topics and `.tex` file names are unique across all lectures.
+
+### Examples
+
+- Compile the `regularization` chapter in SL
+
 ```sh
-# Compile all slides in the 'regularization' topic (in lecture_sl)
 lecheck compile -t regularization
 ```
 
+- Remove all LaTeX detritus and output PDF from all slides in the lecture.
+
 ```sh
-# Remove all LaTeX detritus and output PDF from all slides in the lecture.
-# Can also use 'sl' as 'lecture_' prefix is trimmed
 lecheck clean -l lecture_sl
 ```
 
+- Compile only a single slide chunk
+
 ```sh
-# Compile a single slide (from i2ml in this case)
 lecheck compile -s slides-regu-early-stopping
-
-# Compare against slides in slides-pdf
-lecheck compare -s slides-regu-early-stopping
 ```
 
-Note that `lecheck` can only be run in the `lecture_service` directory which must contain the lecture repos.  
-
-## Slide Compilation & Checking
-
-If all required software is installed (see next section), you can run
+- Compile all of I2ML from scratchL
 
 ```sh
-make site
+lecheck compile -l i2ml --preclean
 ```
 
-which produces a site at `_site/index.html`.
-
-`_site/` also contains `lecture_*` folders which *do not* contain the entire lecture repositories, but only the rendered slide PDF files.
-These are used for visual comparison of PDFs produced from `<slide>.tex` files and the "known good" `slide-pdf/<slide>.pdf` file.
-It also contains a `comparison` folder, which contains PDF diffs produced by [`diff-pdf`](https://github.com/vslavik/diff-pdf).
-These notably only contain the pages that actually contain some (possibly very minor) differences.
-
-For manual use in R you can also use the helper functions in `R/` directly.
-
-Or, if you prefer to work from the terminal, I experimentally wrapped most functionality in a command-line tool, see `./inst/lecheck --help`.  
-The following examples assume that you have added or symlinked `lecheck` into your `$PATH`:
+- Use TinyTeX's `latexmk` emulation that automatically installs missing LaTeX packages:
 
 ```sh
-# List topics in given lecture
-lecheck -l lecture_i2ml
+lecheck compile -s slides-regu-early-stopping --tinytex
+```
 
-# Compile and then compare all slides in i2ml, using lazy shorthand for i2ml
-lecheck compile -l i2ml
-lecheck compare -l i2ml
+- Compile a a file without the speaker margin
 
-# Only the forests topic (auto-detects that this is in i2ml as slide names and topics are assumed to be unique)
-lecheck compile -t forests
+```sh
+lecheck compile -s slides-regu-early-stopping --no-margin
 ```

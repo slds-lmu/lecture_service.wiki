@@ -4,6 +4,9 @@
 - Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained
 - Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
 - You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
+- Don't put code on the slides, the theory is orthogonal to issues of implementation (in theory)
+  - Code is strictly for exercises/ practice sessions
+- Outdated commented out content should be removed
 
 ## File Structure
 
@@ -83,45 +86,50 @@ Keep it compact and do not include documentation comments:
     figure_man/rf_majvot_averaging.png
 }{
     \item The basic idea of bagging
-    \item ...
+    \item The second learning goals
 }
 
 ```
 
-Other commands such as `\institute`, `\author` or `\date` are superfluous and ignored, so they should be removed if present.
-Previously used commands such as `\lecture` and `lecturechapter` should also be removed if present, as their function is fulfilled via `\titlemeta`
-
+- Commands such as `\institute`, `\author` or `\date` are superfluous and ignored, so they should be removed if present
+- Previously used commands such as `\lecture` and `lecturechapter` should also be removed if present, as their function is fulfilled via `\titlemeta`
 
 ## Frames
 
-The `\vbframe` environment exists as shorthand for
-`\begin{frame}[containsverbatim,allowframebreaks]` and enables frames
-that work correctly even when containing `\begin{verbatim} ...` elements
-and allow breaking up the slide into multiple frames if
-needed using `\framebreak`.
+- Use good titles
+  - They don't need to be repeated
+  - They should optimally describe what happens on the slide
+  - Don't always repeat the chunk name in slide titles
+- The `vbframe` environment is used as shorthand `\begin{frame}[containsverbatim,allowframebreaks]`
+  - Allows use of `\begin{verbatim} ...` elements (rare, try to avoid)
+  - Allow breaking up the slide into multiple frames if needed automaticallr or using `\framebreak`
+- Framebreaks should be used sparingly where it makes sense to not just create additional slides with new/unique titles.
 
-Framebreaks should be used sparingly where it makes sense to not just create additional slides with new/unique titles.
+### Text Formatting
 
-### Regular Text Formatting
-
+- Use `itemize` as a default for a new slide
+  - One sentence / thought per line (roughly)
+  - No "hanging" words
 - Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not
-- Avoid indendation in most cases.
+- Avoid indendation in most cases
+- Avoid font size changes unless really necessary.
+  - If needed, use e.g. `{\small text here}` rather than `\small text here \normalsize`
 - Quote text using backticks and apostrophes ``` ``text'' ``` syntax to produce "text", rather than `"text"`. Use of `\enquote{}` from `csquotes` is not required in an English locale.
 - Do not end items in enumerate/itemize environments with commas or periods if you have short or half sentences in the enumeration. Use commas/periods if you REALLY need them e.g. when you have multiple sentences. A slide is NOT a paper.
 
 
-
 ### Spacing and Layout
 
-1.  `\vfill` exists to automatically keep elements spaced out vertically
-    without requiring explicit units and should be the preferred option
-    for vertical spacing in most situations.
+- No overcomplicated whitespace control
+- `\vfill` should be used for vertical spacing
+- Sparingly use `\vspace{...}` **only if precise control is needed**, which is _rare_.
+- Macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and `\vspace{1cm}` respectively and should be removed in favor of `\vfill`
+- Do not end lines with `\\[1pt]` or similar to create manually sized linebreaks
 
-2.  Use `\vspace{...}` sparingly **only if precise control is needed**, which is _rare_.
-
-3.  Macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and
-    `\vspace{1cm}` respectively. They should most likely be removed in favor of `\vfill`.
-
+- Units for `\vspace` etc. should make sense, i.e.
+  - `em` and `ex` depend on font size, while `1cm` does not 
+  - `em` used for horizontal units ("width of an `m`")
+  - `ex` for vertical ones ("height of an `x`")
 
 ## Custom Macros for Layout, Images, Citations
 
@@ -188,12 +196,9 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 ## Figures
 
 - Figures not produced by us are added to the `figure-man` folder of the respective chapter
--  When you include a graphic generated from code, ensure that
-
-    - you add a comment specifying which script creates it, however...
-    - the file name is ideally descriptive / standardized such that this comment is not necessary (preferred!)
-    - Example: `bernoulli-loss.R` generates `bernoulli-loss.png`
-
+- When you include a graphic generated from code, ensure that
+    - you add a comment specifying which script creates it
+    - the file name is ideally descriptive / standardized such that this comment is not necessary (preferred!, See code style guide)
 - Graphics should be included using the aforementioned `\image` macros
 - Figure paths **must** start *relative to the slide* to make sure they compile locally:
   - **DO**: `\image{figure_man/ridge-vs-sgd-path.png}`
@@ -214,23 +219,23 @@ sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
 
 </details>
 
+### Google Figures
+
+Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folders/1JVlK94X7-h1DNaUo-gxOvIyVZph42iHj)
+
 ## Math
 
-Math typesetting is aided by [`latex-math`](https://github.com/slds-lmu/latex-math), a modular
-collection of commonly used macros to make commonly used notation easy
-to type and consistent.
+- Use [latex-math](latex-math.md),for common symbols
+- Extend latex-math where necessary
 
-In this wiki, [latex-math](latex-math.md) provides more technical information.
+-  Do not use `{ }` around single-character elements unless required:
+   -  To display $e^x$, use `e^x` rather than `e^{x}`
 
--  Do not use `{ }` around single-character elements unless required:\
-    To display $e^x$, use `e^x` rather than `e^{x}`
+-  Use `$ ... $$` to denote display math [others disagree, but we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to)
 
--  Use `$ ... $$` to denote display math [others disagree, we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to))
-
--  Do not mix English orthography and math formulas. An equation in
-    display math should not be ended with a `.` or other
-    punctuation --- place these outside the math environment, if
-    required at all.
+-  Do not mix English orthography and math formulas
+  - An equation in display math should not be ended with a `.` or other punctuation
+  - place these outside the math environment, if required at all.
 
 -  Matrix transposition is denoted using `^\top`, not `^T`:
     $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than

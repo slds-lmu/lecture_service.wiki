@@ -64,6 +64,12 @@
   - Use the symbols for greek letters, don't write "theta".
   See for example [this article](https://adventuresindata.netlify.app/post/2019-01-27-plotmath-in-ggplot2/) or the [latex2exp package](https://www.stefanom.io/development/2022/02/09/latex2exp.html)
 
+
+
+There is a Makefile `lecture_XYZ/slides/R.mk` used to execute all `fig-*.R` scripts to recreate figures.
+This has not been touched in a while and needs to be documented bettere (here?).
+
+
 ### `vistool`
 
 [vistool](https://github.com/slds-lmu/vistool) is an R package developed specifically to provide figures for commonly needed contexts to avoid having to re-invent the same simulation / optimization wheel on a regular basis.
