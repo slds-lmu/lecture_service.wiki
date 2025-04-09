@@ -27,24 +27,6 @@ It's a whole thing.
 Just use this workflow on GitHub to update `latex-math`.  
 Please.
 
-## Fixing Figure Paths
-
-Workflow file: `fix-figure-paths.yaml`
-
-Due to the [Overleaf integration](Slides#overleaf-integration)], it's very common for people to rely on Overleafs tab-completion for figures in slide folders.  
-Unfortunately, this breaks local slide rendering as the `slides/` prefix in the file path is only resolved correctly on Overleaf.
-
-When trying to compile slides locally, this _will_ cause an error.
-
-Long story short, we can fix it with this `sed`/`find` oneliner to remove the `slides` portion from any path containing a `figure` portion in all `*.tex` files in the repos `slides` folder:
-
-```
-sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
-```
-
-This assumes GNU `sed` and `find`.
-
-
 ## Checking things compile
 
 These workflows use the `lecture_service` repo fully by reproducibly cloning the lecture, installing LaTeX (and R) dependencies to compile everything, and then... compile everything.
