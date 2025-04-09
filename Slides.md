@@ -227,32 +227,20 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 
 - Use [latex-math](latex-math.md),for common symbols
 - Extend latex-math where necessary
-
 -  Do not use `{ }` around single-character elements unless required:
    -  To display $e^x$, use `e^x` rather than `e^{x}`
-
 -  Use `$ ... $$` to denote display math [others disagree, but we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to)
-
 -  Do not mix English orthography and math formulas
   - An equation in display math should not be ended with a `.` or other punctuation
   - place these outside the math environment, if required at all.
-
 -  Matrix transposition is denoted using `^\top`, not `^T`:
     $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than
     $\left(\mathbf{X}^T \mathbf{X}\right)^{-1}$
-
 -  For delimiters such as parentheses and vertical bars, the "simple" versions are preferred:
-
    -  `(  )` $$( \sum_{i=1}^n x_i^2 + y_i^2 )$$  
-
-    - `|  |` $$| \sum_{i=1}^n x_i^2 + y_i^2 |$$  
-
-    - `||  ||` $$|| \sum_{i=1}^n x_i^2 + y_i^2 ||$$  
-
+   - `|  |` $$| \sum_{i=1}^n x_i^2 + y_i^2 |$$  
+   - `||  ||` $$|| \sum_{i=1}^n x_i^2 + y_i^2 ||$$  
 - If absolutely necessary, paired delimiters can be used:
-
   -  `\left(  \right)` $$\left(\sum_{i=1}^n x_i^2 + y_i^2 \right)$$
-
   -  `\lvert  \rvert` $$\lvert \sum_{i=1}^n x_i^2 + y_i^2 \rvert$$
-
   -  `\lVert  \rVert` $$\lVert \sum_{i=1}^n x_i^2 + y_i^2 \rVert$$

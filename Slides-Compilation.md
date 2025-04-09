@@ -151,7 +151,7 @@ Please note that this `all` slideset merely aggregates the existing PDFs, so if 
 
 (Note from LB: this is a piece of leftover documentation that needs to be properly incorporated somewhere?)
 
-- If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
+If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
   1. Make sure you are in the folder that contains the `.tex`-files.
   2. Run `make most`, which re-compiles all `.pdf`-files while creating a log of what files were used.
   3. Run `../../scripts/check_files_used.sh figure unused slides-*.tex` to list all files in the `figure/`-folder that are unused.
@@ -159,3 +159,6 @@ Please note that this `all` slideset merely aggregates the existing PDFs, so if 
   5. Remove the unused files from git. The easiest way to do this is to use `git rm <file>`, but you can also delete the file first and then "add the deletion": `rm <file>` followed by `git add <the file that was deleted>`. You can then commit.
   6. If you find that you deleted a file that should not have been deleted, you can retrieve it from the git history: [through the command line](https://stackoverflow.com/questions/7203515/how-to-find-a-deleted-file-in-the-project-commit-history) or by browsing the GitHub git history.
   
+## Comparison to `slides-pdf` files (WIP)
+
+In rare circumstances it can be necessary to visually compare slides as they are currently compiled against the reference slides stored in `slides-pdf`.
