@@ -139,23 +139,26 @@ They can be previewed in
 - the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-layout.pdf) 
 - with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-layout.tex)
 
-### `splitVXX` column layout helpers
+### `splitV` column layout helpers
 
 - Create two columns that are either **B**ottom, **C**entered, or **T**op aligned
-- `\splitVTT`: Both columns top-aligned
-- `\splitVCC`: Both columns centered
-- `\splitVBT`: Left column bottom-, right column top-aligned, 
-- `\splitV{left content}{right content}`: Creates two columns, by default with equal widths and top-aligned, an alias for `\splitVTT` 
+- All suffix permutations for `{B, C, T}` exist, for example...
+  - `\splitVTT`: Both columns top-aligned
+  - `\splitVCC`: Both columns centered
+  - `\splitVBT`: Left column bottom-, right column top-aligned,
+  - ...
+- `\splitV{left content}{right content}`: Alias for `\splitVTT` only kept for *short-term) compatiblity, might be removed
 
 ### Special cases for column layouts
-
-- `\splitVThree{A}{B}{C}` is like `\splitVTT` top-aligned but with 3 columns of equal width
-- `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
-
 
 - `\splitVCompact`: Like `\splitVTT`, but allows the specification of both volumn widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitVTT` however will always use the full available width.
 - `\twobytwo`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
 
+
+- `\splitVThree{A}{B}{C}` is like `\splitVTT` top-aligned but with 3 columns of equal width
+- `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
+
+Within these, `\vfill` or `\vspace{}` should be used if needed to create vertical alignment.
 
 ### Image helpers (`\image{L, R, C}`)
 
