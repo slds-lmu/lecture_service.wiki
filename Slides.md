@@ -1,22 +1,23 @@
 
 ## Global Content Rules
 
-- Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained
+- Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained.
 - Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
 - You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
-- Don't put code on the slides, the theory is orthogonal to issues of implementation (in theory)
-  - Code is strictly for exercises/ practice sessions
-- Outdated commented out content should be removed
+- Don't put code on the slides: 
+  - The theory is orthogonal to issues of implementation (in theory)
+  - Code is left strictly for exercises/ practice sessions.
+- Outdated content which is commented out and _clearly, obviously_ no longer relevant should be removed (when in doubt, ask).
 
 ## File Structure
 
 **Slides** are located at
 
 ```
-slides/<topic>/<slide-name>.tex
+lecture_XYZ/slides/<topic>/<slide-name>.tex
 ```
 
-where `<slide-name>` starts with `slide-` or `slide01-`
+where `<slide-name>` starts with `slide-` or `slide01-` and is also often referred to as a "chunk".
 
 **Figures** are created either manually and live in
 
