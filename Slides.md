@@ -1,5 +1,5 @@
 
-## Global Content Rules
+## Global Rules
 
 - Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained.
 - Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
@@ -8,6 +8,7 @@
   - The theory is orthogonal to issues of implementation (in theory)
   - Code is left strictly for exercises/ practice sessions.
 - Outdated content which is commented out and _clearly, obviously_ no longer relevant should be removed (when in doubt, ask).
+- Avoid indendation in most cases
 
 ## File Structure
 
@@ -37,40 +38,9 @@ with the outputs located in
 slides/<topic>/figure/
 ```
 
-## Preamble
+## Preamble & Title Slide
 
-Each slide starts with the following elements, in that order:
-
-1.  `\documentclass[11pt,compress,t,notes=noshow, xcolor=table]{beamer}`
-
-2.  Inclusion of the global preamble file in `style/preamble.tex`
-
-3.  `latex-math` includes **as needed**. Do not include more than required.
-
-4.  A `\title{}` command with the global lecture title. We may be able
-    to optimize this in the future, but currently it is necessary.
-
-5.  The obligatory `\begin{document}`
-
-6.  The `\titlemeta` macro for the title slide.
-
-Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
-
-## The Title Slide
-
-The `\titlemeta` macro inserts the title slide with a standardized
-layout using fixed components in 4 positional arguments:
-
-1.  The lecture chunk title, e.g. \"CART\"
-
-2.  The title for this slide deck
-
-3.  Left: A figure
-
-4.  Right: An itemized list of learning goals 
-
-
-Keep it compact and do not include documentation comments:
+Each slide starts with a preamble and a title slide, looking approximately like this:
 
 ```tex
 \documentclass[11pt,compress,t,notes=noshow, xcolor=table]{beamer}
@@ -89,30 +59,43 @@ Keep it compact and do not include documentation comments:
     \item The basic idea of bagging
     \item The second learning goals
 }
-
 ```
 
+- Obligatory: `\documentclass` and the `preamble.tex` included from the `style` folder.
+- `latex-math` includes used **as needed**. Do not include more than required.
+- A `\title{}` command with the global lecture title. We may be able to optimize this in the future, but currently it is necessary.
+- _Then_ the obligatory `\begin{document}`
+- The `\titlemeta` macro for the title slide inserts the title slide with 4 positional arguments:
+    1.  The lecture chunk title, e.g. \"CART\"
+    2.  The title for this slide deck
+    3.  Left: A figure
+    4.  Right: An itemized list of learning goals 
+- Keep it compact and do not include documentation comments
 - Commands such as `\institute`, `\author` or `\date` are superfluous and ignored, so they should be removed if present
 - Previously used commands such as `\lecture` and `lecturechapter` should also be removed if present, as their function is fulfilled via `\titlemeta`
+
+Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 
 ## Frames
 
 - Use good titles
-  - They don't need to be repeated
-  - They should optimally describe what happens on the slide
+  - They don't need to be repeated in the first sentence
+  - They should describe what happens on the slide
   - Don't always repeat the chunk name in slide titles
-- The `vbframe` environment is used as shorthand `\begin{frame}[containsverbatim,allowframebreaks]`
-  - Allows use of `\begin{verbatim} ...` elements (rare, try to avoid)
-  - Allow breaking up the slide into multiple frames if needed automaticallr or using `\framebreak`
-- Framebreaks should be used sparingly where it makes sense to not just create additional slides with new/unique titles.
+- Use the standard Beamer `frame` environment for frames. No additional options should be needed for most slides
+- The **deprecated** `vbframe` environment is equivalent to `\begin{frame}[containsverbatim,allowframebreaks]`
+  - Allows use of `\begin{verbatim} ...` elements --> rare, try to avoid this (see rule above about not putting code on slides)
+  - Allows breaking up the slide into multiple frames if needed automatically or using `\framebreak` -> we also want to avoid this!
+- Prefer to create additional slides with new/meaningful titles rather than rely on framebreaks
 
 ### Text Formatting
 
-- Use `itemize` as a default for a new slide
+- Use `itemize` as a default for a new slide in most cases
   - One sentence / thought per line (roughly)
+  - Exceptions like theorem slides or "one large image" slides exist.
   - No "hanging" words
+  - Manual linebreaks (`\\`) can aid breaking up thoughts appropriately and avoid hanging words
 - Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not
-- Avoid indendation in most cases
 - Avoid font size changes unless really necessary.
   - If needed, use e.g. `{\small text here}` rather than `\small text here \normalsize`
 - Quote text using backticks and apostrophes ``` ``text'' ``` syntax to produce "text", rather than `"text"`. Use of `\enquote{}` from `csquotes` is not required in an English locale.
@@ -124,13 +107,13 @@ Keep it compact and do not include documentation comments:
 - No overcomplicated whitespace control
 - `\vfill` should be used for vertical spacing
 - Sparingly use `\vspace{...}` **only if precise control is needed**, which is _rare_.
-- Macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and `\vspace{1cm}` respectively and should be removed in favor of `\vfill`
-- Do not end lines with `\\[1pt]` or similar to create manually sized linebreaks
+- **Deprecated** macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and `\vspace{1cm}` respectively and should be removed in favor of `\vfill`
+- Manual line breaks with `\\` can be useful, but avoid `\\[1pt]` or similar to create manually sized linebreaks (rather use `\vfill` etc.)
 
 - Units for `\vspace` etc. should make sense, i.e.
   - `em` and `ex` depend on font size, while `1cm` does not 
-  - `em` used for horizontal units ("width of an `m`")
-  - `ex` for vertical ones ("height of an `x`")
+  - `em` is used for horizontal units ("width of an `m`")
+  - `ex` is used for vertical ones ("height of an `x`")
 
 ## Custom Macros for Layout, Images, Citations
 
@@ -148,7 +131,7 @@ They can be previewed in
   - `\splitVCC`: Both columns centered
   - `\splitVBT`: Left column bottom-, right column top-aligned,
   - ...
-- `\splitV{left content}{right content}`: Alias for `\splitVTT` only kept for *short-term) compatiblity, might be removed
+- `\splitV{left content}{right content}`: Alias for `\splitVCC`, presumably the most common case (was an alias for `\splitVTT`)
 
 ### Special cases for column layouts
 
@@ -165,8 +148,8 @@ Within these, `\vfill` or `\vspace{}` should be used if needed to create vertica
 
 Image helpers wrap `\includegraphics` and use `\textwidth` as default width with scaling relative to that
 
-- `\image{file.png}`: Full-width image and does not do any positional alignment
-- `\image[0.5]{file.png}`: Image is 50% of `\textwidth` 
+- `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
+- `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
 - `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath
 
 Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
@@ -181,7 +164,7 @@ Variants for horizontal alignment with L, C, R suffixes used analogously with th
 - `\itemizeS`
 - `\itemizeM`
 - `\itemizeL`
-- `\itemizefill` automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
+- `\itemizeF` (formerly `\itemizefill`) automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
 
 ### Citations (`\citelink`)
 
@@ -233,11 +216,11 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 - Extend latex-math where necessary
 -  Do not use `{ }` around single-character elements unless required:
    -  To display $e^x$, use `e^x` rather than `e^{x}`
--  Use `$ ... $$` to denote display math [others disagree, but we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to)
--  Do not mix English orthography and math formulas
-  - An equation in display math should not be ended with a `.` or other punctuation
-  - place these outside the math environment, if required at all.
--  Matrix transposition is denoted using `^\top`, not `^T`:
+-  Use `$$ ... $$` to denote display math [others disagree, but we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to)
+-  Do not use `eqnarray` (deprecated for years)
+-  Only use `equation` or `align` environemtns if you truly need alignment 
+-  Do not use English orthography (`.`, `,`) in math formulas
+-  Matrix transposition is denoted using `^T`
     $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than
     $\left(\mathbf{X}^T \mathbf{X}\right)^{-1}$
 -  For delimiters such as parentheses and vertical bars, the "simple" versions are preferred:
