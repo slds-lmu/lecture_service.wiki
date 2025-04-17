@@ -1,54 +1,41 @@
-## General Code Rules
+## General Rules
 
-- **Language**: Use R not Python, only use English comments and var names, no German
+- Use R not Python, only use English comments and var names, no German
 - Write clean, readable good code, which can later be worked on by other ppl
 - Connect to the notation of the lecture, don't come up with "new terms" – if not needed.
+- Don't copy-paste things over 50 times. If we have the same plot or experiment many times in very similar form at least mention it! 
+  Copy-pasting 1-2 times is absolutely fine, but you can always ask. 
+  If we have a "10 line somewhat complicated simulation code" that we use in many chunks, it might be time to create a service function.
+  Actively help to create, maintain and improve library function for often needed code (e.g. vistool). 
 
+## Filenames 
 
-- **Filenames**: R files are always named as the results they produce. 
-  - For animations, it is allowed to put "-1", "-2".  
-  - If you really need to generate multiple output files in one R file that CAN be ok (because you avoid code duplication), but the prefixes of the R file and results must coincide
+- R files are always named as the results they produce. 
+- For animations, it is allowed to put "-1", "-2".  
+- If you really need to generate multiple output files in one R file that CAN be ok (because you avoid code duplication), but the prefixes of the R file and results must coincide
 - If it is unclear in the LaTeX file where a result comes from (e.g. the producing code file) add a comment! 
-  - Of course, this SHOULD BE CLEAR due to the filename-rule above! Adhere to that! But in any other case, add a comment!
+- Of course, this SHOULD BE CLEAR due to the filename-rule above! Adhere to that! But in any other case, add a comment!
 
-## Reproducibility 
+
+## Reproducibility and 
 - Always seed the code in the beginning with `set.seed()`
 - Load all libraries in the header of the file
 - Always assume the current working directory is the directory of the script (e.g. in `rsrc`)
-- Make sure your script runs cleanly and produces all results automatically. 
-  Best check is to run it in a clean R session. Or even better with RScript. 
-  Do NOT rely on the temporary settings in your current session. Also learn how to configure RStudio to avoid this and similar problems
- 
+- Final check of code: Run it in a clean R session or with `Rscript --vanilla`, to see that it is indeed runnable and self-contained/reproducible. Do NOT rely on the temporary settings in your current session. Also learn how to configure RStudio to avoid this and similar problems.
 
-
-
-
-
-- Don't copy-paste things over 50 times. 
-  - If we have the same plot or experiment many times in very similar form at least mention it! 
-  - Copy-pasting 1-2 times is absolutely fine, but you can always ask. If we have a "10 line somewhat complicated simulation code" that we use in many chunks, it might be time to create a service function.
-- Final check of code: Please run the code in a clean R session or with `Rscript --vanilla`, to see that it is indeed runnable and self-contained/reproducible. 
-  - The "--vanilla" option ensures that reproducibility does not depend on the contents of people's `.Rprofile` etc. 
-
-- For plots, usually prefer ggplot2. 
-  - For some plots it might be ok to use "plots from packages" or "base R plots", but only do that if necessary
-
-- For ML examples, use `mlr3`. 
-  - Especially for some form of "multiple model benchmark", "param tuning" or "param sweeps", etc. 
-  - For some things, directly calling into the package of the learner can be simpler, but if code becomes longer and mlr3 shortens it, use `mlr3`.
 
 ## Documentation and Comments
 
 - Each file has a short "header" that roughly explains what happens. 
-  - At least 1-5 lines. 
-  - Try to write self-documenting code, then you can use comments sparingly.  
-
+- At least 1-5 lines. 
+- Try to write self-documenting code, then you can use comments sparingly.  
 - **DO NOT** comment lines in a trivial manner:
   ```r
  	# perform resampling
  	resample(learner, task, resampling)
   ```
-- Comments for blocks of code "now we do the following" can be good.
+- OTOH 100 lines of complicated, technical crap without any comments are surely also not ok
+- Comments for blocks of code "now we do the following" can be good
 
 ## Tables
 
@@ -58,6 +45,8 @@
   - Usually, this might be "2-3 digits after the dot", not 10
 
 ## Plots
+- For plots, usually prefer ggplot2. 
+  - For some plots it might be ok to use "plots from packages" or "base R plots", but only do that if necessary
 
 - These figure producing R-files should save their respective figures to `../figure/`. 
   - The file name is ideally descriptive / standardized such that this comment is not necessary (preferred!)
@@ -83,3 +72,10 @@ This has not been touched in a while and needs to be documented bettere (here?).
 - Consider mentioning that the tool should be extended if a plot type appears again and again.
 
 -> Before you start writing code for a figure in a lecture, ask yourself "can I use `vistool` for this?" first.
+
+## ML examples and simulation studies
+- For ML examples, use `mlr3`. 
+  - Especially for some form of "multiple model benchmark", "param tuning" or "param sweeps", etc. 
+  - For some things, directly calling into the package of the learner can be simpler, but if code becomes longer and mlr3 shortens it, use `mlr3`.
+
+
