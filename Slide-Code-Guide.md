@@ -1,11 +1,7 @@
 ## General Code Rules
 
 - **Language**: Use R not Python, only use English comments and var names, no German
-- We write code that is meant to be read/worked on by beginners: 
-   - simple and legible is better than complex and elegant
-   - add explanatory comments
-   - use base-R as much as possible
-   - choose variable names and code designs to maximize legibility and comprehension
+- Write clean, readable good code, which can later be worked on by other ppl
 - Connect to the notation of the lecture, don't come up with "new terms" – if not needed.
 
 
@@ -15,8 +11,17 @@
 - If it is unclear in the LaTeX file where a result comes from (e.g. the producing code file) add a comment! 
   - Of course, this SHOULD BE CLEAR due to the filename-rule above! Adhere to that! But in any other case, add a comment!
 
+## Reproducibility 
 - Always seed the code in the beginning with `set.seed()`
-- Always Assume the current working directory is the directory of the script (e.g. in `rsrc`).
+- Load all libraries in the header of the file
+- Always assume the current working directory is the directory of the script (e.g. in `rsrc`)
+- Make sure your script runs cleanly and produces all results automatically. 
+  Best check is to run it in a clean R session. Or even better with RScript. 
+  Do NOT rely on the temporary settings in your current session. Also learn how to configure RStudio to avoid this and similar problems
+ 
+
+
+
 
 
 - Don't copy-paste things over 50 times. 
