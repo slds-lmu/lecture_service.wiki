@@ -17,7 +17,7 @@
 - Of course, this SHOULD BE CLEAR due to the filename rule above! Adhere to that! But in any other case, add a comment!
 
 
-## Reproducibility and 
+## Reproducibility  
 - Always seed the code in the beginning with `set.seed()`
 - Load all libraries in the header of the file
 - Always assume the current working directory is the directory of the script (e.g. in `rsrc`)
@@ -58,7 +58,7 @@
 - There is a Makefile `lecture_XYZ/slides/R.mk` used to execute all `fig-*.R` scripts to recreate figures. 
   This has not been touched in a while and needs to be documented better (here?).
 
-## ML examples and simulation studies
+## ML Examples, Simulation Studies, Mini Benchmarks
 - For ML examples, use `mlr3`. 
 - Especially for some form of "multiple model benchmark", "param tuning" or "param sweeps", etc. 
 - For some things, directly calling into the package of the learner can be simpler, but if code becomes longer and mlr3 shortens it, use `mlr3`
