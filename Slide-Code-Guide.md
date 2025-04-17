@@ -1,4 +1,4 @@
-## General Rules
+## General Rules and Code Style
 
 - Use R not Python, only use English comments and var names, no German
 - Write clean, readable good code, which can later be worked on by other ppl
@@ -10,7 +10,7 @@
 
 ## Filenames 
 
-- R files are always named as the results they produce. 
+- R files are always named as the results they produce. Example: `rsrc/bernoulli-loss.R` generates `figure/bernoulli-loss.png`
 - For animations, it is allowed to put "-1", "-2".  
 - If you really need to generate multiple output files in one R file that CAN be ok (because you avoid code duplication), but the prefixes of the R file and results must coincide
 - If it is unclear in the LaTeX file where a result comes from (e.g. the producing code file) add a comment! 
@@ -39,23 +39,20 @@
 
 ## Tables
 
-- Tables and plots are saved at the end of the file. 
-  - ALSO tables are always stored as `.tex` files. Use `kable` / `kableExtra` / `xtable` for the latter.
+- Store tables at the end of your script as a mini .tex file
+- Use `kable` / `kableExtra` / `xtable`
 - If you produce numbers (in tables) think about significant/relevant digits. 
-  - Usually, this might be "2-3 digits after the dot", not 10
+  Usually, this might be "2-3 digits after the dot", not 10
 
 ## Plots
-- For plots, usually prefer ggplot2. 
-  - For some plots it might be ok to use "plots from packages" or "base R plots", but only do that if necessary
-
-- These figure producing R-files should save their respective figures to `../figure/`. 
-  - The file name is ideally descriptive / standardized such that this comment is not necessary (preferred!)
-  - Example: `rsrc/bernoulli-loss.R` generates `figure/bernoulli-loss.png`
-- If you create a new plot or change an existing plot, you need to commit your changes of the R-files as well as the corresponding pdf-files. 
-- Try to make labels (of axes) somewhat consistent and large enough. 
-- Do look in other parts of the chunk, or even the chapter. 
-  - Very often we have things like "MSE"  or so on the axis, use one form for this. 
-  - Use the symbols for greek letters, don't write "theta".
+- For plots directly supported by vistool, use vistool
+  If you can produce the main parts of a plot with vistool, then simply have to add a few extra ggplot layers, do that.
+- Use ggplot2 as a default, nearly always
+- For some plots it might be ok to use "plots from packages" or "base R plots", but only do that if necessary
+- Plots are stored at the end of a file, in `../figure/`
+- Try to make labels (of axes) somewhat consistent and large enough; look in other parts of the chunk, or even the chapter;             
+very often we have things like "MSE"  or so on the axis, use one form for this. 
+- Use the symbols for greek letters, don't write "theta". 
   See for example [this article](https://adventuresindata.netlify.app/post/2019-01-27-plotmath-in-ggplot2/) or the [latex2exp package](https://www.stefanom.io/development/2022/02/09/latex2exp.html)
 
 
