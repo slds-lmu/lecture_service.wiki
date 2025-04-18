@@ -131,13 +131,13 @@ They can be previewed in
   - `\splitVCC`: Both columns centered
   - `\splitVBT`: Left column bottom-, right column top-aligned,
   - ...
-- `\splitV{left content}{right content}`: Alias for `\splitVCC`, presumably the most common case (was an alias for `\splitVTT`)
+- `\splitVCC[0.3]{left}{right}` Makes left column take up 30%, right column 70% of the width.
+- `\splitV{left content}{right content}`: Alias for `\splitVCC`
 
 ### Special cases for column layouts
 
 - `\splitVCompact`: Like `\splitVTT`, but allows the specification of both volumn widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitVTT` however will always use the full available width.
 - `\twobytwo`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
-
 
 - `\splitVThree{A}{B}{C}` is like `\splitVTT` top-aligned but with 3 columns of equal width
 - `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
@@ -154,17 +154,32 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 
 Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
 
-- `\imageC{file.png}` creates horizontally centered image
+- `\imageC{file.png}` creates horizontally centered image, probably used most often
 - `\imageL[.2]{file.png}` creates horizontally left-aligned image using 20% of the width
-- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY`
+- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY` passed to `\citelink`.
 
 
-### `\itemize` helpers
+### `\itemize` helpers with spacing and font size control
 
-- `\itemizeS`
-- `\itemizeM`
-- `\itemizeL`
+- `\itemizeS` for smaller item separation (spacing)
+- `\itemizeM` identical spacing to default `itemize`
+- `\itemizeL` for larger item seperation
 - `\itemizeF` (formerly `\itemizefill`) automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
+
+- All of these support font size arguments, e.g. `\begin{itemizeL}[large]`
+- Font sizes are standard LaTeX sizes like `small`, `footnotesize`, defaulting to `normalsize`
+- Power by internal `kitemize` with key-value interface 
+
+- `framei` environment wraps `kitemize` to allow frame consiting only of `itemize` with font size / spacing control:
+  - `fs` controls font sizer
+  - `sep` control separation
+
+```latex
+\begin{framei}[fs=small,sep=S]{framei Environment Example}
+  \item foo
+  \item bar
+\end{framei}
+```
 
 ### Citations (`\citelink`)
 
