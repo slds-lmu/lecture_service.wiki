@@ -123,8 +123,8 @@ Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 As of early 2025, we introduced several LaTeX helper macros to aid with common layout requirements.
 They can be previewed in
 
-- the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-layout.pdf) 
-- with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-layout.tex)
+- the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-summary.pdf) 
+- with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-summary.tex)
 
 ### `splitV` column layout helpers
 
