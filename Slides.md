@@ -161,14 +161,34 @@ Variants for horizontal alignment with L, C, R suffixes used analogously with th
 
 ### `\itemize` helpers with spacing and font size control
 
-- `\itemizeS` for smaller item separation (spacing)
-- `\itemizeM` identical spacing to default `itemize`
-- `\itemizeL` for larger item seperation
-- `\itemizeF` (formerly `\itemizefill`) automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
+A suite of helpers with control for font size and item separation.  
+THey are grouped by item separation, with font size being an optional argument:
+
+- `itemizeS` for smaller item separation (spacing)
+- `itemizeM` identical spacing to default `itemize`, but adds the font size control
+  - The original `itemize` environment is untouched and equivalent to `itemizeM[normalsize]`
+- `itemizeL` for larger item seperation
+- `itemizeF` (formerly `itemizefill`) automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
 
 - All of these support font size arguments, e.g. `\begin{itemizeL}[large]`
-- Font sizes are standard LaTeX sizes like `small`, `footnotesize`, defaulting to `normalsize`
-- Power by internal `kitemize` with key-value interface 
+- Font sizes are standard LaTeX sizes like `small`, `footnotesize`, `large`, defaulting to `normalsize`
+- Powered by internal `kitemize` with key-value interface 
+
+### Custm `frame` environments
+
+- `frame2` is like `frame` but has an argument for fnt size on this frame only
+- This also affects nested environments (`itemize`)
+
+
+```tex
+\begin{frame2}[small]{Example with Small Font Size}
+  This entire frame uses the small font size.
+  
+  \begin{itemize}
+    \item All items in this list will also use the small font size
+  \end{itemize}
+\end{frame2}
+```
 
 - `framei` environment wraps `kitemize` to allow frame consiting only of `itemize` with font size / spacing control:
   - `fs` controls font sizer
