@@ -3,17 +3,13 @@
 Most lecture materials are synchronized between **Overleaf** and **GitHub**. Understanding how to work effectively with this setup and avoid common pitfalls is essential.
 
 ### 🔗 Start Here:
-Refer to the [[official documentation](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub)](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub) for general instructions on using GitHub with Overleaf.
+Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub) for general instructions on using GitHub with Overleaf.
 
 ---
 
 ### 🚀 Quick Start
 
-1. Click the menu icon in the top-left (
-![image](https://github.com/user-attachments/assets/2901535f-233b-4a23-b53e-33d518edf4d8)
-) to open the GitHub Sync prompt (
-![image](https://github.com/user-attachments/assets/f485aee5-39b6-4871-b630-bb04de689d1e)
-).
+1. Click the menu icon in the top-left (![image](https://github.com/user-attachments/assets/2901535f-233b-4a23-b53e-33d518edf4d8)) to open the GitHub Sync prompt (![image](https://github.com/user-attachments/assets/f485aee5-39b6-4871-b630-bb04de689d1e)).
 2. This will show whether there are changes on GitHub that need to be pulled into Overleaf (right image), or if everything is up-to-date (left image):  
 ![image](https://github.com/user-attachments/assets/dd971900-2e17-4250-9834-ad92061eb68a)
 
