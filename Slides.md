@@ -9,6 +9,7 @@
   - Code is left strictly for exercises/ practice sessions.
 - Outdated content which is commented out and _clearly, obviously_ no longer relevant should be removed (when in doubt, ask).
 - Avoid indendation in most cases
+- When working on slides on Overleaf, adhere to rules described in [Overleaf-and-GitHub-Integration](Overleaf-and-GitHub-Integration.md)
 
 ## File Structure
 
@@ -78,11 +79,13 @@ Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 
 ## Frames
 
-- Use good titles
+- Use descriptive and concise titles
   - They don't need to be repeated in the first sentence
   - They should describe what happens on the slide
   - Don't always repeat the chunk name in slide titles
-- Use the standard Beamer `frame` environment for frames. No additional options should be needed for most slides
+- Use the standard Beamer `frame` environment for frames. 
+  - No additional options should be needed for most slides
+  - `frame2` and `framei` are custom environments we created for common case, see documentation below
 - The **deprecated** `vbframe` environment is equivalent to `\begin{frame}[containsverbatim,allowframebreaks]`
   - Allows use of `\begin{verbatim} ...` elements --> rare, try to avoid this (see rule above about not putting code on slides)
   - Allows breaking up the slide into multiple frames if needed automatically or using `\framebreak` -> we also want to avoid this!
@@ -108,7 +111,7 @@ Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 - `\vfill` should be used for vertical spacing
 - Sparingly use `\vspace{...}` **only if precise control is needed**, which is _rare_.
 - **Deprecated** macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and `\vspace{1cm}` respectively and should be removed in favor of `\vfill`
-- Manual line breaks with `\\` can be useful, but avoid `\\[1pt]` or similar to create manually sized linebreaks (rather use `\vfill` etc.)
+- Manual line breaks with `\\` can be useful, but avoid `\\[1pt]` or similar to create manual spacing (rather use `\vfill` etc.)
 
 - Units for `\vspace` etc. should make sense, i.e.
   - `em` and `ex` depend on font size, while `1cm` does not 
@@ -126,20 +129,21 @@ They can be previewed in
 ### `splitV` column layout helpers
 
 - Create two columns that are either **B**ottom, **C**entered, or **T**op aligned
-- All suffix permutations for `{B, C, T}` exist, for example...
+- The main variants for `{B, C, T}` exist:
   - `\splitVTT`: Both columns top-aligned
-  - `\splitVCC`: Both columns centered
-  - `\splitVBT`: Left column bottom-, right column top-aligned,
-  - ...
+  - `\splitVCC`: Centered columns
+  - `\splitVBB`: Bottom-aligned columns
+- Further permutations may be added in the future if frequently needed
 - `\splitVCC[0.3]{left}{right}` Makes left column take up 30%, right column 70% of the width.
 - `\splitV{left content}{right content}`: Alias for `\splitVCC`
 
 ### Special cases for column layouts
 
-- `\splitVCompact`: Like `\splitVTT`, but allows the specification of both volumn widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitVTT` however will always use the full available width.
-- `\twobytwo`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
+- `\splitVCompact`: Like `\splitVTT`, but allows the specification of both column widths to add up to less than 100% of the available width, in which case only the requested space will be used. `\splitVTT` however will always use the full available width.
+- `\twobytwo{A}{B}{C}{D}`: Creates a quadrant layout with equally-sized quadrants and vertical centering of content
+- `\gridLayout[0.3]{A}{B}{C}{D}` like `\twobytwo` but the optional argument specifies the left column width
 
-- `\splitVThree{A}{B}{C}` is like `\splitVTT` top-aligned but with 3 columns of equal width
+- `\splitVThree{A}{B}{C}` is like `\splitVCC` top-aligned but with 3 columns of equal width
 - `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
 
 Within these, `\vfill` or `\vspace{}` should be used if needed to create vertical alignment.
@@ -150,7 +154,9 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
 - `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
-- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath
+- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath (see `c\itelink` docs below)
+  - If the citation is desired the first optional argument has to be provided, i.e. `\image[1][CITEKEY]{file.png}` to create a full-width image.
+  - If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
 
 Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
 
@@ -176,8 +182,8 @@ THey are grouped by item separation, with font size being an optional argument:
 
 ### Custm `frame` environments
 
-- `frame2` is like `frame` but has an argument for fnt size on this frame only
-- This also affects nested environments (`itemize`)
+- `frame2` is like `frame` but has an argument for font size on this frame only
+- This also affects nested environments (`itemize`, `splitV`)
 
 
 ```tex
@@ -190,7 +196,7 @@ THey are grouped by item separation, with font size being an optional argument:
 \end{frame2}
 ```
 
-- `framei` environment wraps `kitemize` to allow frame consiting only of `itemize` with font size / spacing control:
+- `framei` environment wrapsthe custom itemize environments to allow frames consisting only of `itemize` with font size / spacing control:
   - `fs` controls font sizer
   - `sep` control separation
 
