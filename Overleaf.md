@@ -36,7 +36,7 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 
 - **Overleaf comments are preserved** when pulling content from GitHub—unless the file is deleted.
 
-- **Never link Overleaf to Dropbox.** Per [[Overleaf's documentation](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization)](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization), renaming or moving files via Dropbox may lead to **loss of history, comments, and tracked changes**.
+- **Never link Overleaf to Dropbox.** Per [Overleaf's documentation](https://www.overleaf.com/learn/how-to/Dropbox_Synchronization), renaming or moving files via Dropbox may lead to **loss of history, comments, and tracked changes**.
 
 - **Renaming or moving files:**  
   Perform these operations on **GitHub**, then **pull** the changes into Overleaf.
