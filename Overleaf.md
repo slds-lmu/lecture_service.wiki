@@ -41,5 +41,5 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 - **Renaming or moving files:**  
   Perform these operations on **GitHub**, then **pull** the changes into Overleaf.
 
-- **Splitting `.tex` files with Overleaf comments?**  
+- **Splitting `.tex` files or chapters into multiple chapters with Overleaf comments?**  
   Do this directly on **Overleaf** to retain comments in the resulting files.
