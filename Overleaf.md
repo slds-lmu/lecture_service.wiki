@@ -9,10 +9,10 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 
 ### 🚀 Quick Start
 
-1. Click the menu icon in the top-left (![image](https://github.com/user-attachments/assets/2901535f-233b-4a23-b53e-33d518edf4d8)) to open the GitHub Sync prompt (![image](https://github.com/user-attachments/assets/f485aee5-39b6-4871-b630-bb04de689d1e)).
+1. Click the menu icon in the top-left (![image](https://github.com/user-attachments/assets/2901535f-233b-4a23-b53e-33d518edf4d8)) to open the GitHub Sync prompt 
+![image](https://github.com/user-attachments/assets/f485aee5-39b6-4871-b630-bb04de689d1e)
 2. This will show whether there are changes on GitHub that need to be pulled into Overleaf (right image), or if everything is up-to-date (left image):  
 ![image](https://github.com/user-attachments/assets/dd971900-2e17-4250-9834-ad92061eb68a)
-
 3. When working on Overleaf:
    - **Always push your changes to GitHub** at the end of your work session using a clear commit message.
 4. When working on GitHub:
