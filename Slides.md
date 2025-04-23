@@ -253,7 +253,7 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 
 ## Math
 
-- Use [latex-math](https://github.com/slds-lmu/lecture_service/wiki/latex-math),for common symbols
+- Use [latex-math](https://github.com/slds-lmu/lecture_service/wiki/latex-math) for common symbols
 - Extend latex-math where necessary
 -  Do not use `{ }` around single-character elements unless required:
    -  To display $e^x$, use `e^x` rather than `e^{x}`
@@ -263,8 +263,8 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 -  Only use `align` environments if you truly need alignment, use `$$ ... $$` instead
 -  Do not use English orthography (`.`, `,`) in math formulas
 -  Matrix transposition is denoted using `^T`
-    $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than
-    $\left(\mathbf{X}^T \mathbf{X}\right)^{-1}$
+    $(\mathbf{X}^T \mathbf{X})^{-1}$ rather than
+    $(\mathbf{X}^\top \mathbf{X})^{-1}$
 -  For delimiters such as parentheses and vertical bars, the "simple" versions are preferred:
    -  `(  )` $$( \sum_{i=1}^n x_i^2 + y_i^2 )$$  
    - `|  |` $$| \sum_{i=1}^n x_i^2 + y_i^2 |$$  
