@@ -39,7 +39,7 @@ tlmgr using installation: <some path>/TinyTeX
 TeX Live (https://tug.org/texlive) version 2024
 ```
 
-2. Install LaTeX dependencies using the [lecture_service](lecture_service.md) service repo
+2. Install LaTeX dependencies using the [lecture_service](https://github.com/slds-lmu/lecture_service/wiki/lecture_service) service repo
 Follow setup instructions on that wiki page.
 
 3. Once completed, we assume the following directory structure:
@@ -62,7 +62,7 @@ lecture_service
 There are essentially two ways of compiling slides: 
 
 - The Makefile with each `lecture_XYZ/slides/<topic>/` directory
-- The new [`lecheck`](lecheck-cli.md) command-line tool provided in the [lecture_service](lecture_service.md) package.
+- The new [`lecheck`](https://github.com/slds-lmu/lecture_service/wiki/lecheck-cli) command-line tool provided in the [lecture_service](https://github.com/slds-lmu/lecture_service/wiki/lecture_service) package.
   - Pros
     - Can be used for an an entire lecture, a topic, or a single `.tex` file with one command
     - Less verbose output, only shows one line per file and whether it compiled or not
@@ -109,7 +109,7 @@ pax                : Runs pdfannotextractor.pl (pax) to store hyperlinks etc. in
 
 ### Using the cli `lecheck`
 
-- See [lecheck](lecheck-cli.md)
+- See [lecheck](https://github.com/slds-lmu/lecture_service/wiki/lecheck-cli)
 
 ## Compiling the `lecture_XYZ.pdf` file with all slides
 

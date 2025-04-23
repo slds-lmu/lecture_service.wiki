@@ -9,7 +9,7 @@
   - Code is left strictly for exercises/ practice sessions.
 - Outdated content which is commented out and _clearly, obviously_ no longer relevant should be removed (when in doubt, ask).
 - Avoid indendation in most cases
-- When working on slides on Overleaf, adhere to rules described in [Overleaf-and-GitHub-Integration](Overleaf-and-GitHub-Integration.md)
+- When working on slides on Overleaf, adhere to rules described in [Overleaf-and-GitHub-Integration](https://github.com/slds-lmu/lecture_service/wiki/Overleaf-and-GitHub-Integration)
 
 ## File Structure
 
@@ -253,7 +253,7 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 
 ## Math
 
-- Use [latex-math](latex-math.md),for common symbols
+- Use [latex-math](https://github.com/slds-lmu/lecture_service/wiki/latex-math),for common symbols
 - Extend latex-math where necessary
 -  Do not use `{ }` around single-character elements unless required:
    -  To display $e^x$, use `e^x` rather than `e^{x}`

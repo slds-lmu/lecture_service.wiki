@@ -1,4 +1,4 @@
-The [lecture_service](lecture_service.md) repo contains an R package and a companion command line tool `lecheck`, initially developed to check if slides are compiling correctly across all lectures.  
+The [lecture_service](https://github.com/slds-lmu/lecture_service/wiki/lecture_service) repo contains an R package and a companion command line tool `lecheck`, initially developed to check if slides are compiling correctly across all lectures.  
 It is quite generic and accidentally also included most functionality provided by the `Makefile` for slides.
 
 - To use it, symlink `./inst/lecheck` into your `$PATH` either manually or [using the bundled R package `lese::install_lecheck()`](https://slds-lmu.github.io/lecture_service/reference/install_lecheck.html)
