@@ -86,6 +86,8 @@ Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 - Use the standard Beamer `frame` environment for frames. 
   - No additional options should be needed for most slides
   - `frame2` and `framei` are custom environments we created for common case, see documentation below
+  - If you **have** to use `verbatim` content, use the beamer frame option `[fragile]` instead of the deprecated `[containsverbatim]`
+  - Refer to the official [beamer documentation](https://www.beamer.plus/Creating-Frames.html) for the frame environment.
 - The **deprecated** `vbframe` environment is equivalent to `\begin{frame}[containsverbatim,allowframebreaks]`
   - Allows use of `\begin{verbatim} ...` elements --> rare, try to avoid this (see rule above about not putting code on slides)
   - Allows breaking up the slide into multiple frames if needed automatically or using `\framebreak` -> we also want to avoid this!
@@ -239,7 +241,7 @@ Overleaf automatically tab-completes figure paths based on the project root, but
 
 It is possible to fix these file paths locally from the repository root if one is ready to 
   - a) invoke GNU `sed` 
-  - b) confirm in a `diff` view that no damages was done
+  - b) confirm in a `git diff` view that no damage was done
 
 ```sh
 sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
