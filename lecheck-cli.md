@@ -1,4 +1,3 @@
-
 The [lecture_service](lecture_service.md) repo contains an R package and a companion command line tool `lecheck`, initially developed to check if slides are compiling correctly across all lectures.  
 It is quite generic and accidentally also included most functionality provided by the `Makefile` for slides.
 
@@ -13,8 +12,8 @@ $ lecheck --help
 SLDS Lecture Checker.
 
 Usage:
-  lecheck [compile] [compare] [clean] [--lecture=<lc>] [--topic=<tc>] [--slide=<sn>] [--preclean] [--no-margin] [--background] [--pdf-copy] [--verbose]
-  lecheck compile [--pdf-copy] [--tinytex] [--background]
+  lecheck [compile] [compare] [clean] [--lecture=<lc>] [--topic=<tc>] [--slide=<sn>] [--preclean] [--postclean] [--no-margin] [--background] [--pdf-copy] [--verbose] [--tinytex | --docker]
+  lecheck compile [--pdf-copy] [--tinytex | --docker] [--background]
   lecheck compare [--no-comparison-pdf] [--background]
   lecheck clean [--background]
   lecheck everything [--no-comparison-pdf] [--background]
@@ -46,10 +45,12 @@ Options:
   --pdf-copy            Copy rendered slides to slides-pdf/<slide-name>.tex.
   --no-comparison-pdf   Do not render comparison PDFs to comparison/.
   --preclean            Cleans up using `latexmk -C` before compilation.
+  --postclean           Cleans up using `latexmk -c` after compilation.
   --tinytex             Use TinyTex latexmk emulation to auto-install missing packages.
+                        Mutually exclusive with `--docker`.
+  --docker              Use dockerized latexmk for compilation. See ?latexmk_docker().
   --background          Do not wait for compilation for status checks. Not applicable if --tinytex is used.
                         Note that this still enumerates lectures and topics but omits status reports. 
-
 ```
 
 - Abbreviations can be used, i.e. `i2ml` rather than `lecture_i2ml`
@@ -86,6 +87,19 @@ lecheck compile -l i2ml --preclean
 ```sh
 lecheck compile -s slides-regu-early-stopping --tinytex
 ```
+
+- Using `docker` to use an encapsulated version of `latexmk` from a fixed environment:
+
+```sh
+lecheck compile -s slides-regu-early-stopping --docker
+```
+
+Or for an entire topic, including the copy of PDFs to `slides-pdf` and a cleanup of intermediate files beforehand:
+
+```sh
+lecheck compile -t cart --docker --pdf-copy --preclean
+```
+
 
 - Compile a a file without the speaker margin
 
