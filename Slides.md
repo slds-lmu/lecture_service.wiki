@@ -258,8 +258,9 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
 -  Do not use `{ }` around single-character elements unless required:
    -  To display $e^x$, use `e^x` rather than `e^{x}`
 -  Use `$$ ... $$` to denote display math [others disagree, but we accept that](https://tex.stackexchange.com/questions/503/why-is-preferable-to)
--  Do not use `eqnarray` (deprecated for years)
--  Only use `equation` or `align` environemtns if you truly need alignment 
+-  The `equation` environment is equivalent to `\[ ... \]`, which we do not use in favor of the simple `$$ ... $$`.
+-  Do not use `eqnarray` and remove it where you see it. It has been deprecated for years and `align` or `$$ ... $$` is usually preferred.
+-  Only use `align` environments if you truly need alignment, use `$$ ... $$` instead
 -  Do not use English orthography (`.`, `,`) in math formulas
 -  Matrix transposition is denoted using `^T`
     $\left(\mathbf{X}^\top \mathbf{X}\right)^{-1}$ rather than
