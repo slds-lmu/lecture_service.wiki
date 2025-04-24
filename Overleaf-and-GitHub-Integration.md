@@ -31,7 +31,6 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
   - Configure your editor (e.g., RStudio) to save files with **LF** endings:  
 ![image](https://github.com/user-attachments/assets/f662f1c8-7b36-4962-a162-e691832927e3)
 
-
 - **Commit regularly in Overleaf.** Treat it like any collaborative Git project. Don't wait too long, and use meaningful commit messages.
 
 - **Overleaf comments are preserved** when pulling content from GitHub—unless the file is deleted.
@@ -43,3 +42,5 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 
 - **Splitting `.tex` files or chapters into multiple chapters with Overleaf comments?**  
   Do this directly on **Overleaf** to retain comments in the resulting files.
+
+- **Limitations and file size**: Overleaf states that you may encounter technical limitations when working with very large projects. We recommend a maximum project size of 500 MB, or less than 100 MB if using [GitHub sync](https://www.overleaf.com/learn/how-to/GitHub_Synchronization) or [Git integration](https://www.overleaf.com/learn/how-to/Git_integration). See also other [limits within Overleaf projects](https://www.overleaf.com/learn/how-to/Overleaf_plan_limits).
