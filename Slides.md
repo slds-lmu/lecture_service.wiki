@@ -215,6 +215,9 @@ The new cite button (as of 2024-05) is called `\citelink` and supersedes the old
 
 - In `<slide-name>.tex` files, use `\citelink{BIBREF}`, where `BIRBEF` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
 - Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
+- Note that `BIBREF` is not directly verified, so if you misspecify it you will get an uninformative error message!
+- In `references.bib`, only add most relevant information
+  - Do not add e.g. ` note = {Accessed: 2024-11-17}`
 
 <details>
 <summary>Technical note</summary>
