@@ -2,7 +2,6 @@
 ## Global Rules
 
 - Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained.
-- Nearly all slides, if possible, should be "flat itemize" lists. 
 - Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
 - You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
 - Don't put code on the slides: 
@@ -63,71 +62,42 @@ Each slide starts with a preamble and a title slide, looking approximately like 
 }
 ```
 
-- Obligatory: `\documentclass` and the `preamble.tex` included from the `style` folder.
 - `latex-math` includes used **as needed**. Do not include more than required.
-- A `\title{}` command with the global lecture title. We may be able to optimize this in the future, but currently it is necessary.
-- _Then_ the obligatory `\begin{document}`
 - The `\titlemeta` macro for the title slide inserts the title slide with 4 positional arguments:
     1.  The lecture chunk title, e.g. \"CART\"
     2.  The title for this slide deck
     3.  Left: A figure
     4.  Right: An itemized list of learning goals 
-- Keep it compact and do not include documentation comments
-- Commands such as `\institute`, `\author` or `\date` are superfluous and ignored, so they should be removed if present
-- Previously used commands such as `\lecture` and `lecturechapter` should also be removed if present, as their function is fulfilled via `\titlemeta`
-
-Probably the easiest workflow: Copy-paste this from a RECENT topic-chunk.
 
 ## Frames
 
-- Use descriptive and concise titles
-  - They don't need to be repeated in the first sentence
-  - They should describe what happens on the slide
-  - Don't always repeat the chunk name in slide titles
-- Use the standard Beamer `frame` environment for frames. 
-  - No additional options should be needed for most slides
-  - `frame2` and `framei` are custom environments we created for common case, see documentation below
-  - If you **have** to use `verbatim` content, use the beamer frame option `[fragile]` instead of the deprecated `[containsverbatim]`
-  - Refer to the official [beamer documentation](https://www.beamer.plus/Creating-Frames.html) for the frame environment.
-- The **deprecated** `vbframe` environment is equivalent to `\begin{frame}[containsverbatim,allowframebreaks]`
-  - Allows use of `\begin{verbatim} ...` elements --> rare, try to avoid this (see rule above about not putting code on slides)
-  - Allows breaking up the slide into multiple frames if needed automatically or using `\framebreak` -> we also want to avoid this!
-- Prefer to create additional slides with new/meaningful titles rather than rely on framebreaks
+- Use descriptive and concise titles, the title is part of the content, don't repeat if not really necessary,
+  don't mindlessly copy-paste titles
+- Nearly all slides, if possible, should be "flat itemize" lists. 
+- Nearly all slides should use `framei`, maybe if needed `frame2`, those are custom environments, see docs below
+- For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
+- Dont use framebreak, create new frames
 
 ### Text Formatting
 
-- Use `itemize` as a default for a new slide in most cases
-  - One sentence / thought per line (roughly)
-  - Exceptions like theorem slides or "one large image" slides exist.
-  - No "hanging" words
-  - Manual linebreaks (`\\`) can aid breaking up thoughts appropriately and avoid hanging words
-- Keep within a maximum line width of 120 characters. 121 might be acceptable, 200 is not
+- One sentence / thought per line (roughly)
+- No "hanging" words
+- Manual linebreaks (`\\`) can aid breaking up thoughts appropriately and avoid hanging words
 - Avoid font size changes unless really necessary.
-  - If needed, use e.g. `{\small text here}` rather than `\small text here \normalsize`
 - Quote text using backticks and apostrophes ``` ``text'' ``` syntax to produce "text", rather than `"text"`. Use of `\enquote{}` from `csquotes` is not required in an English locale.
-- Do not end items in enumerate/itemize environments with commas or periods if you have short or half sentences in the enumeration. Use commas/periods if you REALLY need them e.g. when you have multiple sentences. A slide is NOT a paper.
-
+- Use special markup or special latex cmds VERY VERY rarely. Normal text, formulas, maybe SOMETIMES textbf for VERY important stuff
 
 ### Spacing and Layout
 
 - No overcomplicated whitespace control
-- `\vfill` should be used for vertical spacing
-- Sparingly use `\vspace{...}` **only if precise control is needed**, which is _rare_.
-- **Deprecated** macros `\lz` and `\dlz` are defined as `\vspace{0.5cm}` and `\vspace{1cm}` respectively and should be removed in favor of `\vfill`
-- Manual line breaks with `\\` can be useful, but avoid `\\[1pt]` or similar to create manual spacing (rather use `\vfill` etc.)
-
-- Units for `\vspace` etc. should make sense, i.e.
-  - `em` and `ex` depend on font size, while `1cm` does not 
-  - `em` is used for horizontal units ("width of an `m`")
-  - `ex` is used for vertical ones ("height of an `x`")
+- `\vfill` and `\spacer` should be used for vertical spacing, the former more often
 
 ## Custom Macros for Layout, Images, Citations
 
-As of early 2025, we introduced several LaTeX helper macros to aid with common layout requirements.
-They can be previewed in
-
+Demo files for preview:
 - the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-summary.pdf) 
 - with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-summary.tex)
+
 
 ### `splitV` column layout helpers
 
@@ -149,7 +119,7 @@ They can be previewed in
 - `\splitVThree{A}{B}{C}` is like `\splitVCC` top-aligned but with 3 columns of equal width
 - `\splitVThreeCustom[0.2]{0.3}{0.4}{A}{B}{C}` is like `\splitVThree` but all column widths are specified explicitly.
 
-Within these, `\vfill` or `\vspace{}` should be used if needed to create vertical alignment.
+Within these, `\vfill` or `\spacer` should be used if needed to create vertical alignment.
 
 ### Image helpers (`\image{L, R, C}`)
 
@@ -176,14 +146,14 @@ THey are grouped by item separation, with font size being an optional argument:
 - `itemizeS` for smaller item separation (spacing)
 - `itemizeM` identical spacing to default `itemize`, but adds the font size control
   - The original `itemize` environment is untouched and equivalent to `itemizeM[normalsize]`
-- `itemizeL` for larger item seperation
-- `itemizeF` (formerly `itemizefill`) automatically stretches across the availabel vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
+- `itemizeL` for larger item separation
+- `itemizeF` automatically stretches across the available vertical width. Please note that there might be undesirable interactions with other environments, including but not limited to `\splitV` and derivatives.
 
 - All of these support font size arguments, e.g. `\begin{itemizeL}[large]`
 - Font sizes are standard LaTeX sizes like `small`, `footnotesize`, `large`, defaulting to `normalsize`
-- Powered by internal `kitemize` with key-value interface 
 
-### Custm `frame` environments
+
+### Custom `frame` environments
 
 - `frame2` is like `frame` but has an argument for font size on this frame only
 - This also affects nested environments (`itemize`, `splitV`)
@@ -199,7 +169,7 @@ THey are grouped by item separation, with font size being an optional argument:
 \end{frame2}
 ```
 
-- `framei` environment wrapsthe custom itemize environments to allow frames consisting only of `itemize` with font size / spacing control:
+- `framei` environment wraps the custom itemize environments to allow frames consisting only of `itemize` with font size / spacing control:
   - `fs` controls font sizer
   - `sep` control separation
 
@@ -211,8 +181,6 @@ THey are grouped by item separation, with font size being an optional argument:
 ```
 
 ### Citations (`\citelink`)
-
-The new cite button (as of 2024-05) is called `\citelink` and supersedes the old `\citebutton` command.
 
 - In `<slide-name>.tex` files, use `\citelink{BIBREF}`, where `BIRBEF` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
 - Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
@@ -229,29 +197,14 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 
 ## Figures
 
-- Figures not produced by us are added to the `figure-man` folder of the respective chapter
 - When you include a graphic generated from code, ensure that
     - you add a comment specifying which script creates it
     - the file name is ideally descriptive / standardized such that this comment is not necessary (preferred!, See code style guide)
-- Graphics should be included using the aforementioned `\image` macros
+- Include them with the `\image` macros
 - Figure paths **must** start *relative to the slide* to make sure they compile locally:
   - **DO**: `\image{figure_man/ridge-vs-sgd-path.png}`
   - **DO NOT**: `\image{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
-
-<details>
-<summary>Technical explanation</summary>
-
-Overleaf automatically tab-completes figure paths based on the project root, but when compiling locally, that does not work.
-
-It is possible to fix these file paths locally from the repository root if one is ready to 
-  - a) invoke GNU `sed` 
-  - b) confirm in a `git diff` view that no damage was done
-
-```sh
-sed -i -E "s\slides/[0-9a-z-]+/figure\figure\g" $(find slides -iname "*.tex")
-```
-
-</details>
+  - Watch out: Overleaf automatically tab-completes figure paths based on the project root :(
 
 ### Google Figures
 
