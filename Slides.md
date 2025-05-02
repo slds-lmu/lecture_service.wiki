@@ -2,6 +2,7 @@
 ## Global Rules
 
 - Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained.
+- Nearly all slides, if possible, should be "flat itemize" lists. 
 - Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
 - You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
 - Don't put code on the slides: 
