@@ -22,6 +22,8 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 
 ### 📝 Best Practices & Recommendations
 
+- Keep Overleaf and GitHub in sync as often as feasible to avoid divergence.
+
 - **Avoid `git rebase` unless absolutely necessary.** It rewrites history and can break sync with Overleaf.
   
 - **Prevent line-ending conflicts:**
