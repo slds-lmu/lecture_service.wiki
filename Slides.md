@@ -127,16 +127,11 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
 - `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
-- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath (see `c\itelink` docs below)
-  - If the citation is desired the first optional argument has to be provided, i.e. `\image[1][CITEKEY]{file.png}` to create a full-width image.
-  - If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
+- `\image[0.5][CITEKEY / URL]{file.png}`: Inserts either a `Source: \citelink{CITEKEY}` underneath (see `citelink` docs below), or a "click for source" button for the URL. What is used is autodetected ("http://" part from the URL). Note that using a URL is more "natural" and also convenient. CITEKEY / citelink should be used for "this is useful extra material to study" not "I took this image from this random webpage". 
+- If the src is provided you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
+- If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
 
-Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
-
-- `\imageC{file.png}` creates horizontally centered image, probably used most often
-- `\imageL[.2]{file.png}` creates horizontally left-aligned image using 20% of the width
-- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY` passed to `\citelink`.
-
+Variants for other horizontal alignments are: \imageL and \imageR, so for left and right, with the same args.
 
 ### `\itemize` helpers with spacing and font size control
 
