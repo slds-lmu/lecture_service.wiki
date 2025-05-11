@@ -9,8 +9,9 @@
   If we have a "10 line somewhat complicated simulation code" that we use in many chunks, it might be time to create a service function.
   Actively help to create, maintain, and improve library function for often-needed code (e.g. `vistool`). 
 
-## Filenames 
+## Filenames and Paths
 
+- Always assume the current working directory is the directory of the script (so `rsrc`)
 - R files are always named according to the results they produce. Example: `rsrc/bernoulli-loss.R` generates `figure/bernoulli-loss.png`
 - For animations, it is allowed to put "-1", "-2" at the end.  
 - If you really need to generate multiple output files in one R file that CAN be ok (because you avoid code duplication), but the prefixes of the R file and results must coincide
@@ -21,7 +22,6 @@
 
 - Always seed the code in the beginning with `set.seed()`
 - Load all libraries in the header of the file
-- Always assume the current working directory is the directory of the script (e.g. in `rsrc`)
 - Final check of code: Run it in a clean R session or with `Rscript --vanilla`, to see that it is indeed runnable and self-contained/reproducible. Do NOT rely on the temporary settings in your current session. Also, learn how to configure RStudio to avoid this and similar problems.
 
 ## Documentation and Comments
