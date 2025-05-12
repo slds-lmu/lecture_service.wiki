@@ -41,22 +41,15 @@ You likely don't need to bother with this at at all, but this docs at least the 
 All of these files are in subfolder "style" and will be copied over into the child lecture repo, when a service PR is generated. 
 So don't change them locally.
 
+* preamble_slides.tex, preamble_exercises.tex, preamble_cheatsheets.tex: Latex preamble files, included in the respective 3 latex file groups, setting up latex packages, etc.
+
 * frame2.sty, framei.sty, image.sty, splitV.sty, customitemize.sty: These are all files defining the latex helper macros.
 
-* beamerposter.sty: Style file for cheatssheets
+* beamerposter.sty: WTF is that
 
-* beamerthememlr.sty: ????
+* beamerthememlr.sty: WTF is that
 
-* common.tex: ??? 
-
-* lmu-lecture.sty: ????
-
-* preamble_ueb.Rnw: ???
-
-* preamble-cheatsheets.tex ????
-
-* preamble.tex ?????
-
+* lmu-lecture.sty: WTF is that
 
 ## Additional Functionality 
 
