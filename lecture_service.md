@@ -34,6 +34,30 @@ make install-tools-ubuntu
 make install-service
 ```
 
+## Latex Service / Macro / Style files
+
+The repo contains a bunch a bunch of service files, to set up the slides and enable some macros documented here in the wiki.
+You likely don't need to bother with this at at all, but this docs at least the file layout and their respective purposes.
+All of these files are in subfolder "style" and will be copied over into the child lecture repo, when a service PR is generated. 
+So don't change them locally.
+
+* frame2.sty, framei.sty, image.sty, splitV.sty, customitemize.sty: These are all files defining the latex helper macros.
+
+* beamerposter.sty: Style file for cheatssheets
+
+* beamerthememlr.sty: ????
+
+* common.tex: ??? 
+
+* lmu-lecture.sty: ????
+
+* preamble_ueb.Rnw: ???
+
+* preamble-cheatsheets.tex ????
+
+* preamble.tex ?????
+
+
 ## Additional Functionality 
 
 The service repo has grown additional functionality apart from slide-related things.
