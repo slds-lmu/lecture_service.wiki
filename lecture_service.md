@@ -34,7 +34,23 @@ make install-tools-ubuntu
 make install-service
 ```
 
-## Latex Service / Macro / Style files
+## Slide Compilation Checks
+
+Each lecture has two workflows to
+
+1) check all slides compile on the default branch, which is rendered as a website and linked from the README
+2) check a PR that touches slides and related files has slides rendering correctly, which is added as a table commented to the PR automatically.
+
+For I2ML, the README looks like this and as the GitHub Actions status badge indicating failing compilations:
+
+![image](https://github.com/user-attachments/assets/49e71fe7-0f58-4f26-b98f-19242e55d750)
+
+The badge right next to it takes you to the slide check overview where you can see the status of each slide, and fr the failing slide you usually find the salient errr message extracted from the log:
+
+![image](https://github.com/user-attachments/assets/2429d512-88a3-4580-960a-5fd02c23aea4)
+
+
+## LaTeX Service / Macro / Style files
 
 The repo contains a bunch a bunch of service files, to set up the slides and enable some macros documented here in the wiki.
 You likely don't need to bother with this at at all, but this docs at least the file layout and their respective purposes.
