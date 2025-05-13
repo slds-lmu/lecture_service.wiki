@@ -45,7 +45,7 @@ For I2ML, the README looks like this and as the GitHub Actions status badge indi
 
 ![image](https://github.com/user-attachments/assets/49e71fe7-0f58-4f26-b98f-19242e55d750)
 
-The badge right next to it takes you to the slide check overview where you can see the status of each slide, and fr the failing slide you usually find the salient errr message extracted from the log:
+The badge right next to it takes you to the slide check overview where you can see the status of each slide, and for the failing slide you usually find the salient errr message extracted from the log:
 
 ![image](https://github.com/user-attachments/assets/2429d512-88a3-4580-960a-5fd02c23aea4)
 
@@ -61,11 +61,11 @@ So don't change them locally.
 
 * frame2.sty, framei.sty, image.sty, splitV.sty, customitemize.sty: These are all files defining the latex helper macros.
 
-* beamerposter.sty: WTF is that
+* beamerposter.sty: For the cheatsheets
 
-* beamerthememlr.sty: WTF is that
+* beamerthememlr.sty:For the cheatsheets
 
-* lmu-lecture.sty: WTF is that
+* lmu-lecture.sty: beamer setup for the slides, including layout, colors, speaker margin, ...
 
 ## Additional Functionality 
 
