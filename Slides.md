@@ -94,7 +94,13 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 
 ## Custom Macros for Layout, Images, Citations
 
-Demo files for preview:
+
+Below are some macros for easier creation of column layouts and images. Always use them. 
+They make the tex code way shorter, more readable and maintainable. 
+A usual slide is framei, with some flat items, maybe a pic, maybe the pic is displayed in a separate columns. 
+These are exactly the cases the macros cover. 
+
+Demo files to see the macros in action:
 - the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-summary.pdf) 
 - with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-summary.tex)
 
