@@ -97,8 +97,8 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 
 Below are some macros for easier creation of column layouts and images. Always use them. 
 They make the tex code way shorter, more readable and maintainable. 
-A usual slide is framei, with some flat items, maybe a pic, maybe the pic is displayed in a separate columns. 
-These are exactly the cases the macros cover. 
+A usual slide is "framei", with some flat items, maybe a pic, maybe the pic is displayed in a separate column. 
+These are precisely the cases the macros cover. 
 
 Demo files to see the macros in action:
 - the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-summary.pdf) 
@@ -135,15 +135,15 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
 - `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
 - `\image[0.5][CITEKEY / URL]{file.png}`: Inserts either a `Source: \citelink{CITEKEY}` underneath (see `citelink` docs below), or a "click for source" button for the URL. What is used is autodetected ("http://" part from the URL). Note that using a URL is more "natural" and also convenient. CITEKEY / citelink should be used for "this is useful extra material to study" not "I took this image from this random webpage". 
-- If the src is provided you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
-- If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
+- If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
+- If `CITEKEY` is misspecified and not found in `references.bib`, there likely will not be an informative error message!
 
-Variants for other horizontal alignments are: \imageL and \imageR, so for left and right, with the same args.
+Variants for other horizontal alignments are: \imageL and \imageR, with the same args for left and right.
 
 ### `\itemize` helpers with spacing and font size control
 
 A suite of helpers with control for font size and item separation.  
-THey are grouped by item separation, with font size being an optional argument:
+They are grouped by item separation, with font size being an optional argument:
 
 - `itemizeS` for smaller item separation (spacing)
 - `itemizeM` identical spacing to default `itemize`, but adds the font size control
