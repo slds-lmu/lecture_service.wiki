@@ -41,7 +41,7 @@ slides/<topic>/figure/
 
 ## Preamble & Title Slide
 
-Each slide starts with a preamble and a title slide, looking approximately like this:
+Each slideset starts with a preamble and a title slide, looking approximately like this:
 
 ```tex
 \documentclass[11pt,compress,t,notes=noshow, xcolor=table]{beamer}
