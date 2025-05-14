@@ -107,6 +107,7 @@ Demo files to see the macros in action:
 
 ### `splitV` column layout helpers
 
+- The `\splitV` helpers should be used to replace any `\begin{columns}` and `\begin{minipage}` environment for splitting slide content into aligned columns, see [their definition here](https://github.com/slds-lmu/lecture_service/blob/main/service/style/splitV.sty) and a short description below.
 - Create two columns that are either **B**ottom, **C**entered, or **T**op aligned
 - The main variants for `{B, C, T}` exist:
   - `\splitVTT`: Both columns top-aligned
