@@ -134,7 +134,10 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
 - `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
-- `\image[0.5][CITEKEY / URL]{file.png}`: Inserts either a `Source: \citelink{CITEKEY}` underneath (see `citelink` docs below), or a "click for source" button for the URL. What is used is autodetected ("http://" part from the URL). Note that using a URL is more "natural" and also convenient. CITEKEY / citelink should be used for "this is useful extra material to study" not "I took this image from this random webpage". 
+- `\image[0.5][CITEKEY / URL]{file.png}`: Inserts a `Source: \sourceref{CITEKEY / URL}` underneath (see `\sourceref` docs below) 
+  - What is used is autodetected ("http://" part from the URL)
+  - Note that using a URL is more "natural" and also convenient. 
+  - A `CITEKEY` should be used for "this is useful extra material to study" not "I took this image from this random webpage". 
 - If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
 - If `CITEKEY` is misspecified and not found in `references.bib`, there likely will not be an informative error message!
 
@@ -182,11 +185,22 @@ They are grouped by item separation, with font size being an optional argument:
 \end{framei}
 ```
 
-### Citations (`\citelink`)
+### Citations (`\sourceref` and `\furtherreading`)
 
-- In `<slide-name>.tex` files, use `\citelink{BIBREF}`, where `BIRBEF` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
+There are twop macros for different contexts, both create differrent-looking clickable beamer-buttons:
+
+- `\furtherreading{CITEKEY}`: Declare "this is a useful reference, look at it"
+  - `CITEKEY` must be in `references.bib` and must have a `url` field for the button to link to
+  - Use this for things that should go in the chapter-wise literature list (so no Wikipedia articles etc.)
+- `\sourceref{CITEKEY}` and `\sourceref{<some url>}`: Declare "this is where we got the image / table / whatever from"
+  - Use a `CITEKEY` if the source is in references.bib anyway (like an important book or paper)
+  - Use a URL if the source is e.g. a Wikipedia page, some blog, something that should not go on the chapter-wise literature list
+
+Keep in mind that:
+
+- `CITEKEY` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
 - Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
-- Note that `BIBREF` is not directly verified, so if you misspecify it you will get an uninformative error message!
+- Note that `CITEKEY` is not directly verified, so if you misspecify it you will get an uninformative error message!
 - In `references.bib`, only add most relevant information
   - Do not add e.g. ` note = {Accessed: 2024-11-17}`
 
