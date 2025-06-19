@@ -39,7 +39,7 @@
 
 ## Tables
 
-- Store tables at the end of your script as a mini .tex file, in subfolder "tables"
+- Store tables at the end of your script as a mini .tex file, in subfolder "<chunk>/tables" 
 - Use `kableExtra` to create the latex table
 - If you produce numbers (in tables) think about significant/relevant digits. 
   Usually, this might be "2-3 digits after the dot", not 10
