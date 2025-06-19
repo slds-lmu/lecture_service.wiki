@@ -74,7 +74,9 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 
 - Use descriptive and concise titles, the title is part of the content, don't repeat if not really necessary,
   don't mindlessly copy-paste titles
-- Nearly all slides, if possible, should be "flat itemize" lists. 
+- Nearly all slides, if possible, should be "flat itemize" lists; so sometimes you want like 2 separated "blocks" of 
+  item-lists, but items can be separated with vfill and spacer, you can even have "block titles" by using \item[], this creates
+  an entry without the bullet point
 - Nearly all slides should use `framei`, maybe if needed `frame2`, those are custom environments, see docs below
 - For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
 - Dont use framebreak, create new frames
