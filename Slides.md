@@ -36,7 +36,8 @@ slides/<topic>/rsrc/
 with the outputs located in
 
 ```
-slides/<topic>/figure/
+slides/<chapter>/figure/
+slides/<chapter>/tables/
 ```
 
 ## Preamble & Title Slide
@@ -134,36 +135,13 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
 - `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
-<<<<<<< Updated upstream
 - `\image[0.5][CITEKEY / URL]{file.png}`: Inserts a `Source: \sourceref{CITEKEY / URL}` underneath (see `\sourceref` docs below) 
-  - What is used is autodetected ("http://" part from the URL)
-  - Note that using a URL is more "natural" and also convenient. 
-  - A `CITEKEY` should be used for "this is useful extra material to study" not "I took this image from this random webpage". 
+- What is used is autodetected ("http://" part from the URL)
 - If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
+- Using a URL for a source is most natural, you can use a CITEKEY from the bibtex file as "source" but do NOT add bibtex entries which are ONLY image-sources, the references.bib is strictly for a list of "further reading" material
 - If `CITEKEY` is misspecified and not found in `references.bib`, there likely will not be an informative error message!
-||||||| Stash base
-- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: \citelink{CITEKEY}` underneath (see `c\itelink` docs below)
-  - If the citation is desired the first optional argument has to be provided, i.e. `\image[1][CITEKEY]{file.png}` to create a full-width image.
-  - If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
-
-Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
-
-- `\imageC{file.png}` creates horizontally centered image, probably used most often
-- `\imageL[.2]{file.png}` creates horizontally left-aligned image using 20% of the width
-- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY` passed to `\citelink`.
-=======
-- `\image[0.5][CITEKEY]{file.png}`: Same width and inserts `Source: <link>` underneath (uses `\sourceref`, see docs below)
-  - If the citation is desired the first optional argument has to be provided, i.e. `\image[1][CITEKEY]{file.png}` to create a full-width image.
-  - If `CITEKEY` is misspecified and not found in `references.bib` there likely will not be an informative error message!
-
-Variants for horizontal alignment with L, C, R suffixes used analogously with the same options:
-
-- `\imageC{file.png}` creates horizontally centered image, probably used most often
-- `\imageL[.2]{file.png}` creates horizontally left-aligned image using 20% of the width
-- `\imageR[.5][CITEKEY]{file.png}` creates horizontally right-aligned image, 50% width, with source `CITEKEY` passed to `\citelink`.
->>>>>>> Stashed changes
-
-Variants for other horizontal alignments are: \imageL and \imageR, with the same args for left and right.
+- Variants for other horizontal alignments are: \imageC, \imageL and \imageR, with the same args for centered, left and right
+- You nearly always want imageC
 
 ### `\itemize` helpers with spacing and font size control
 
@@ -224,7 +202,7 @@ Keep in mind that:
 - Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
 - Note that `CITEKEY` is not directly verified, so if you misspecify it you will get an uninformative error message!
 - In `references.bib`, only add most relevant information
-  - Do not add e.g. ` note = {Accessed: 2024-11-17}`
+- Do not add e.g. ` note = {Accessed: 2024-11-17}`
 
 <details>
 <summary>Technical note</summary>
@@ -243,6 +221,14 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
   - **DO**: `\image{figure_man/ridge-vs-sgd-path.png}`
   - **DO NOT**: `\image{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
   - Watch out: Overleaf automatically tab-completes figure paths based on the project root :(
+
+## Tables
+
+- When you include a table generated from code, ensure that
+    - you add a comment specifying which script creates it
+    - the file name is ideally descriptive / standardized such that this comment is not necessary (preferred!, See code style guide)
+- Include them with the `\input` 
+- Same comments for file paths as in figures above
 
 ### Google Figures
 
