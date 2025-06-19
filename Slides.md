@@ -75,8 +75,8 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 - Use descriptive and concise titles, the title is part of the content, don't repeat if not really necessary,
   don't mindlessly copy-paste titles
 - Nearly all slides, if possible, should be "flat itemize" lists; so sometimes you want like 2 separated "blocks" of 
-  item-lists, but items can be separated with vfill and spacer, you can even have "block titles" by using \item[], this creates
-  an entry without the bullet point
+  item-lists, but items can be separated with `\vfill` and `\spacer`, you can even have "block titles" by using `\item[Foo Bar]`, this creates
+  an entry without the bullet point, [see also the Overleaf docs](https://www.overleaf.com/learn/latex/Lists).
 - Nearly all slides should use `framei`, maybe if needed `frame2`, those are custom environments, see docs below
 - For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
 - Dont use framebreak, create new frames
@@ -97,18 +97,18 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 
 ## Custom Macros for Layout, Images, Citations
 
-
 Below are some macros for easier creation of column layouts and images. Always use them. 
 They make the tex code way shorter, more readable and maintainable. 
 A usual slide is "framei", with some flat items, maybe a pic, maybe the pic is displayed in a separate column. 
 These are precisely the cases the macros cover. 
 
-Demo files to see the macros in action:
+Demo files to see the macros in action in [the demo lecture](https://github.com/slds-lmu/lecture_debug):
+
 - the [Demo Lecture PDF](https://slds-lmu.github.io/lecture_debug/lecture_debug/slides/demo/slides-demo-summary.pdf) 
 - with the [the accompanying source LaTeX](https://github.com/slds-lmu/lecture_debug/blob/main/slides/demo/slides-demo-summary.tex)
 
 
-### `splitV` column layout helpers
+### `\splitV` column layout helpers
 
 - The `\splitV` helpers should be used to replace any `\begin{columns}` and `\begin{minipage}` environment for splitting slide content into aligned columns, see [their definition here](https://github.com/slds-lmu/lecture_service/blob/main/service/style/splitV.sty) and a short description below.
 - Create two columns that are either **B**ottom, **C**entered, or **T**op aligned
@@ -141,9 +141,9 @@ Image helpers wrap `\includegraphics` and use `\textwidth` as default width with
 - What is used is autodetected ("http://" part from the URL)
 - If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
 - Using a URL for a source is most natural, you can use a CITEKEY from the bibtex file as "source" but do NOT add bibtex entries which are ONLY image-sources, the references.bib is strictly for a list of "further reading" material
-- If `CITEKEY` is misspecified and not found in `references.bib`, there likely will not be an informative error message!
-- Variants for other horizontal alignments are: \imageC, \imageL and \imageR, with the same args for centered, left and right
-- You nearly always want imageC
+- If `CITEKEY` is misspecified and not found in `references.bib`, there likely will _not_ be an informative error message!
+- Variants for other horizontal alignments are: `\imageC`, `\imageL` and `\imageR`, with the same args for centered, left and right
+- You nearly always want `\imageC`
 
 ### `\itemize` helpers with spacing and font size control
 
@@ -204,7 +204,7 @@ Keep in mind that:
 - Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
 - Note that `CITEKEY` is not directly verified, so if you misspecify it you will get an uninformative error message!
 - In `references.bib`, only add most relevant information
-- Do not add e.g. ` note = {Accessed: 2024-11-17}`
+- Do not add e.g. `note = {Accessed: 2024-11-17}`
 
 <details>
 <summary>Technical note</summary>
