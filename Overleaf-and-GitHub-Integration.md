@@ -14,6 +14,7 @@ Refer to the [official documentation](https://www.overleaf.com/learn/how-to/Usin
 2. This will show whether there are changes on GitHub that need to be pulled into Overleaf (right image), or if everything is up-to-date (left image):  
 ![image](https://github.com/user-attachments/assets/dd971900-2e17-4250-9834-ad92061eb68a)
 3. When working on Overleaf:
+   - Start your session by pulling changes from GitHub.
    - **Always push your changes to GitHub** at the end of your work session using a clear commit message.
 4. When working on GitHub:
    - **Always pull changes into Overleaf** before editing to avoid conflicts.
