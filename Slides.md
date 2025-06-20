@@ -80,6 +80,10 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 - Nearly all slides should use `framei`, maybe if needed `frame2`, those are custom environments, see docs below
 - For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
 - Dont use framebreak, create new frames
+- Animations: avoid `only`, `pause`, etc. - most cases can be solved as follows:
+  - `\foreach \i [count=\idx from 1] in {10, 20, 30}`: gives you counters `i` $\in \{10, 20, 30\}$ and `idx` $\in \{1, 2, 3\}$
+  - Use like, e.g., `myfigure_\i_points.pdf`
+  - For iteration-dependent text, use conditionals like `\ifnum \idx=1 ... \fi`
 
 ### Text Formatting
 
@@ -89,6 +93,7 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 - Avoid font size changes unless really necessary.
 - Quote text using backticks and apostrophes ``` ``text'' ``` syntax to produce "text", rather than `"text"`. Use of `\enquote{}` from `csquotes` is not required in an English locale.
 - Use special markup or special latex cmds VERY VERY rarely. Normal text, formulas, maybe SOMETIMES textbf for VERY important stuff
+- In VERY rare cases, to align text, you can use `phantom` (e.g., `\item hello world \item \phantom{hello} world` will align "world" vertically
 
 ### Spacing and Layout
 
