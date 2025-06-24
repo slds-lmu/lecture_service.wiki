@@ -38,7 +38,7 @@ Exercises are organized chapter-wise and implemented in quarto (which you need t
 - `exercises/_quarto/i2ml_theme.scss`: theme file, edit for global settings like colors.
 - `exercises/_quarto/latex-math.qmd`: copy of `latex-math` commands wrapping macros in dollar signs so file can be sourced by `exercise.qmd`. Feel free to come up with better option and/or automatic update rule for `latex-math` updates. (N.B.: There is ongoing work to prepare this in the latex-math repo)
 - `exercises/_quarto.yml`: theme file, edit for global header options.
-  - 
+
 #### Chapter-specific
 
 - `exercises/chapter/exercise.qmd`: edit in text editor or RStudio. Key block types: code chunks, callouts, conditional blocks (controlled by options added to `quarto render`, see below).
