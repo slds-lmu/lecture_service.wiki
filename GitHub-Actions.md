@@ -9,6 +9,15 @@ Also note that most actions can be triggered manually from the "Actions" menu on
 
 ![](img/actions-trigger.png)
 
+## Setup (one-time per repository)
+
+GitHub Actions need permissions to create pull requests on their respective repository:
+
+- On the repository page, go to Settings -> Actions -> General, e.g. https://github.com/slds-lmu/lecture_i2ml/settings/actions for I2ML
+- Scroll down to "Workflow Permissions"
+- Enable **Read and write permissions**
+- Enable **Allow GitHub Actions to create and approve pull requests**
+
 ## Updating `latex-math`
 
 Workflow file: `update-latex-math.yaml`
@@ -28,7 +37,8 @@ Please.
 
 ## Checking things compile
 
-These workflows use the `lecture_service` repo fully by reproducibly cloning the lecture, installing LaTeX (and R) dependencies to compile everything, and then... compile everything.
+These workflows use the `lecture_service` repo fully by reproducibly cloning the lecture, installing LaTeX (and R) dependencies to compile everything, and then... compile everything.  
+This workflow also creates a check-badge included at the top of the README.md, which shows a failure (red) if **at least one** slide does not compile without error.
 
 ### Everything
 
