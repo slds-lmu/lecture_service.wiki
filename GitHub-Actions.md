@@ -38,7 +38,7 @@ Please.
 ## Checking things compile
 
 These workflows use the `lecture_service` repo fully by reproducibly cloning the lecture, installing LaTeX (and R) dependencies to compile everything, and then... compile everything.  
-This workflow also creates a check-badge included at the top of the README.md, which shows a failure (red) if **at least one** slide does not compile without error.
+They also creates a check-badge included at the top of the README.md, which shows a failure (red) if **at least one** slide does not compile without error.
 
 ### Everything
 
