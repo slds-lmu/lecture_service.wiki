@@ -211,6 +211,8 @@ Keep in mind that:
 - In `references.bib`, only add most relevant information
 - Do not add e.g. `note = {Accessed: 2024-11-17}`
 
+- A **literature list** can be compiled from this file, the `Makeifle` target `literature` handles this.
+
 <details>
 <summary>Technical note</summary>
 The preamble is set up such that package `biblatex` is only loaded if a `references.bib` is detected to avoid spurious errors.   

@@ -83,7 +83,7 @@ As of early 2025, both are valid, but to reduce duplication we may prefer one wa
 - Used to render files for which the source has changed
 - You can try it locally by editing a `.tex` file of a subchapter and then call `make most` in the `slides/<topic>` directory.
 
-Running `make` will produce the list of currently supproted make targets:
+Running `make` will produce the list of currently supported make targets:
 
 ```sh
  --- Rendering slides
@@ -102,6 +102,7 @@ slides-pdf         : Runs texclean, renders slides, copies to /slides-pdf/, and 
 
  --- Utilities
 pax                : Runs pdfannotextractor.pl (pax) to store hyperlinks etc. in .pax files for later use
+literature         : Generates chapter-literature.pdf from references.bib
 ```
 
 - Individual slides can be compiled with `make <slide-name>.pdf` or `make <slide-name>-nomargin.pdf`
@@ -162,3 +163,17 @@ If you replace graphics with new files with a different file name, or if you rem
 ## Comparison to `slides-pdf` files (WIP)
 
 In rare circumstances it can be necessary to visually compare slides as they are currently compiled against the reference slides stored in `slides-pdf`.
+
+## Literature List
+
+`make literature` compiles a chapter-wise literature list `chapter-literature.pdf`.
+
+- Bibliopgraphy source is the chapter-specific `references.bib`, where **all entries** will be included in the literature list
+  - Annotations must be made with the `annotation` field.
+  - The `.bib` file must be compatible with `biblatex`. Not `bibtex`.
+  - See also [this section in Slides about citing things](https://github.com/slds-lmu/lecture_service/wiki/Slides#citations-sourceref-and-furtherreading).
+- The LaTeX template for this lives in `style/chapter-literature.tex`, and is identical across all lectures.
+- The tamplte is copied to the `./slides/<chapter>/` directory the `make` command is invoked in.
+- The copied `.tex` and compiled `.pdf` are git-ignored by default.
+
+
