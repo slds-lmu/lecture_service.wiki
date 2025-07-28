@@ -166,14 +166,16 @@ In rare circumstances it can be necessary to visually compare slides as they are
 
 ## Literature List
 
-`make literature` compiles a chapter-wise literature list `chapter-literature.pdf`.
+`make literature` compiles a chapter-wise literature list `chapter-literature-<chapter>.pdf`.
 
 - Bibliopgraphy source is the chapter-specific `references.bib`, where **all entries** will be included in the literature list
-  - Annotations must be made with the `annotation` field.
+  - Annotations must be made with the `annotation` field. No other extra fields are printed.
   - The `.bib` file must be compatible with `biblatex`. Not `bibtex`.
   - See also [this section in Slides about citing things](https://github.com/slds-lmu/lecture_service/wiki/Slides#citations-sourceref-and-furtherreading).
+- The `<chapter>` part of the filename is the chapter folder, e.g. `ml-basics` in I2ML.
 - The LaTeX template for this lives in `style/chapter-literature.tex`, and is identical across all lectures.
-- The tamplte is copied to the `./slides/<chapter>/` directory the `make` command is invoked in.
-- The copied `.tex` and compiled `.pdf` are git-ignored by default.
+- The compiled `.pdf` is git-ignored by default in `./slides/<chapter>/`
+
+**Release** the compiled PDF by copying it to `./slides-pdf` with the other final PDFs.
 
 
