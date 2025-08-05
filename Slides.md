@@ -194,7 +194,7 @@ They are grouped by item separation, with font size being an optional argument:
 
 ### Citations (`\sourceref` and `\furtherreading`)
 
-There are twop macros for different contexts, both create differrent-looking clickable beamer-buttons:
+There are two macros for different contexts, both create differrent-looking clickable beamer-buttons:
 
 - `\furtherreading{CITEKEY}`: Declare "this is a useful reference, look at it"
   - `CITEKEY` must be in `references.bib` and must have a `url` field for the button to link to
