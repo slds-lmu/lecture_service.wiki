@@ -265,3 +265,21 @@ Google Figures are stored in the [G-Drive](https://drive.google.com/drive/folder
   -  `\left(  \right)` $$\left(\sum_{i=1}^n x_i^2 + y_i^2 \right)$$
   -  `\lvert  \rvert` $$\lvert \sum_{i=1}^n x_i^2 + y_i^2 \rvert$$
   -  `\lVert  \rVert` $$\lVert \sum_{i=1}^n x_i^2 + y_i^2 \rVert$$
+
+
+## Verbatim content / Code
+
+In **rare cases** where code has to be on a slide, use the following `frame` options:
+
+```
+\begin{frame}[fragile,c]{Verbatim content}
+
+\begin{verbatim}
+some code here 
+\end{verbatim}
+
+\end{frame}
+```
+
+- You **can not** use `framei` or `frame2` with `fragile` unfortunately.
+- You are free to use any other custom environment or macro (`itemizeXY`, `\imageC`, ...) on a slide with verbatim content
