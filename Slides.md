@@ -235,7 +235,7 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 
 - Example: Three consecutive slides show variations of the same image
 - Goal: In each slide, the images are placed at the exact same position so slide transitions avoid "jumping" images
-- Solution: Using the `textpos` package to place images at absolute coordinates
+- Solution: Using the [`textpos`](https://www.liverpool.ac.uk/~maryrees/posterproduction/textpos.pdf) package to place images at absolute coordinates
 - Example derived from `lecture_sl/slides/gaussian-processes/slides-gp-covariance.tex`:
 
 ```tex
