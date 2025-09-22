@@ -231,6 +231,65 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
   - **DO NOT**: `\image{slides/regularization/figure_man/ridge-vs-sgd-path.png}`
   - Watch out: Overleaf automatically tab-completes figure paths based on the project root :(
 
+### Positioning in animations with fixed coordinates
+
+- Example: Three consecutive slides show variations of the same image
+- Goal: In each slide, the images are placed at the exact same position so slide transitions avoid "jumping" images
+- Solution: Using the `textpos` package to place images at absolute coordinates
+- Example derived from `lecture_sl/slides/gaussian-processes/slides-gp-covariance.tex`:
+
+```tex
+\begin{framei}{matérn kernel}
+\item Foo
+\item bar
+\begin{textblock*}{\linewidth}(0cm,4cm) 
+\image[1]{figure/cov_funs/cov_exponential.pdf}
+\end{textblock*}
+\end{framei}
+
+\begin{framei}{exponential kernel}
+\item Foo 
+\item bar
+\begin{textblock*}{\linewidth}(0cm,4cm)
+\image[1]{figure/cov_funs/cov_exponential.pdf}
+\end{textblock*}
+\end{framei}
+```
+
+- Image is placed at coordinates (0cm, 4cm) starting from top left corder
+- `\image` is used to insert image (full width `[1]`) (centering with \imageC does not work!)
+- Coordinates will need to be trial-and-errored and need to be consistent across frames obviously
+  - Possibly useful: Coordinates `(0.1\linewidth,4cm)` would horizontally center image leaving 10% of the textwidth at either side
+
+### Placing figures in for loops
+
+- Images can be placed in consecutive frames using for loop over file names
+- Example from `lecture_sl/slides/gaussian-processes/slides-gp-basic.tex`:
+
+```tex
+\foreach \i [count=\idx from 1] in {2, 5, 10} {
+\begin{framei}{example: random discrete functions}
+\item Example ctd: $\fv$ on $\i$ points
+\item Sample representatives by sampling from a $\i$-dim Gaussian
+\ifnum \i=2
+$$\fv = [f(\xi[1]), f(\xi[2])]^T \sim \Nzk$$
+\else 
+$$\fv = [f(\xi[1]), \dots, f(\xi[\i])]^T \sim \Nzk$$
+\fi
+\item Where points are not (top) or strongly (bottom) correlated
+\ifnum \i=2
+\item RHS shows 2D density 
+\else 
+\item RHS shows correlation matrix / structure
+\fi
+```
+
+- We iterate over `\i in {2, 5, 10}` and can use `\i` as variable in the loop
+- Additional flexibility: We can use conditional logic like `\ifnum \i=2` to insert content only at certain steps in the loop
+- Can be combined with previous `textblock` approach for precise figure positioning
+
+(Credit to Lisa W.!)
+
 ## Tables
 
 - When you include a table generated from code, ensure that
