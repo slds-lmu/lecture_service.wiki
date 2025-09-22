@@ -79,34 +79,51 @@ As of early 2025, both are valid, but to reduce duplication we may prefer one wa
 
 ### Using a `Makefile`
 
-- A `lecture_XYZ/slides/tex.mk` file used is symlinked as `Makefile` in all topic subdirectories 
+- A `lecture_XYZ/slides/tex.mk` file used is symlinked as `Makefile` in all chapter subdirectories 
 - Used to render files for which the source has changed
-- You can try it locally by editing a `.tex` file of a subchapter and then call `make most` in the `slides/<topic>` directory.
+- Common workflows: 
+  - Iteration: Edit `.tex` file of a chunk and then call `make slides` in the `slides/<topic>` directory
+  - Release: `make release` to compile slides and literature list and copy PDFs to `/slides-pdf/`
 
 Running `make` will produce the list of currently supported make targets:
 
 ```sh
- --- Rendering slides
-all                : Renders slides to PDF and runs texclean + copy (see below)
-most               : Renders slides to PDF, does not copy or clean
-all-normargin      : Same as all, but renders 4:3 slides with -nomargin.pdf suffix
-most-normargin     : Same as most, analogous to all-normagin
+╔═════════════════════════════════════╗
+║       Rendering Slides              ║
+╚═════════════════════════════════════╝
+slides             : Renders slides to PDF (basic compilation)
+slides-nomargin    : Renders 4:3 slides with -nomargin.pdf suffix
 
- --- Cleaning up
-texclean           : Deletes all LaTeX detrituts (.log, .aux, .nav, .synctex, ...)
-clean              : Runs texclean and deletes all rendered slides
+  ════ Docker options (for all compilation targets) ════
+  DOCKER=true      : Use Docker for LaTeX compilation instead of local installation
+  TLYEAR=<year>    : Specify TeXLive year (default: 2024, or use 'latest')
+                     Example: make slides DOCKER=true TLYEAR=2023
 
- --- Copying to /slides-pdf/ (!! Linked from course website !!)
+╔═════════════════════════════════════╗
+║       Copying to /slides-pdf/       ║
+╚═════════════════════════════════════╝
+release            : Runs texclean, renders slides and literature, copies to /slides-pdf/, and texclean again
 copy               : Copies PDF files to /slides-pdf/
-slides-pdf         : Runs texclean, renders slides, copies to /slides-pdf/, and texclean again
 
- --- Utilities
+╔═════════════════════════════════════╗
+║       Utilities                     ║
+╚═════════════════════════════════════╝
+texclean           : Deletes all LaTeX build artifacts (.log, .aux, .nav, .synctex, ...)
+clean              : Runs texclean and deletes all rendered slides
 pax                : Runs pdfannotextractor.pl (pax) to store hyperlinks etc. in .pax files for later use
-literature         : Generates chapter-literature.pdf from references.bib
+literature         : Generates chapter-literature-CHAPTERNAME.pdf from references.bib
 ```
 
 - Individual slides can be compiled with `make <slide-name>.pdf` or `make <slide-name>-nomargin.pdf`
 - Note that compiling without margin is handled by creating a temporary file signaling to remove the margin, so make sure to run `make texclean` after compiling for a clean slate. 
+
+#### Compiling with Docker
+
+- Set environment variable `DOCKER=true` to use a Docker image with a fixed TeXLive version
+- `make slides DOCKER=true`
+- `make slides DOCKER=true TLYEAR=2023` to explicitly use the TL version of that year
+- Docker images are from [islandoftex](https://gitlab.com/islandoftex/images/texlive)
+- General idea: Use last year's TL version as that is assumed to be stable, avoid getting surprised by TL update early in the year
 
 ### Using the cli `lecheck`
 
