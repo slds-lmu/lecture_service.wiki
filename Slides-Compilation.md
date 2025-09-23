@@ -119,15 +119,17 @@ literature         : Generates chapter-literature-CHAPTERNAME.pdf from reference
 
 #### Compiling with Docker
 
-- Set environment variable `DOCKER=true` to use a Docker image with a fixed TeXLive version
+You will need to [install Docker](https://docs.docker.com/engine/install/) or an equivalent container runtime (like [OrbStack](https://orbstack.dev/))
+
+- For the make commands, set variable `DOCKER=true` to use our predefined Docker image with a fixed TeXLive version
 - `make slides DOCKER=true`
 - `make slides DOCKER=true TLYEAR=2023` to explicitly use the TL version of that year
 - Docker images are from [islandoftex](https://gitlab.com/islandoftex/images/texlive)
 - General idea: Use last year's TL version as that is assumed to be stable, avoid getting surprised by TL update early in the year
 
-### Using the cli `lecheck`
+### Using the cli  [`lecheck`](https://github.com/slds-lmu/lecture_service/wiki/lecheck-cli)
 
-- See [lecheck](https://github.com/slds-lmu/lecture_service/wiki/lecheck-cli)
+This interface is R-based and targeted more towards the "DevOps person" rather than people working on individual lectures
 
 ## Compiling the `lecture_XYZ.pdf` file with all slides
 
@@ -139,17 +141,17 @@ lecheck compile -l sl --preclean --pdf-copy
 
 This compiles one-by one, emitting errors if they come up. Add `--background` to skip any error reporting and speed up the process.
 
-(Alternatively by run `make all` in each topic subfolder.)
+(Alternatively by run `make slides` in each topic subfolder.)
 
 Afterwards the special `slides/all` slide set containing all slides combined can be compiled manually using the regular `Makefile`:
 
 ```
 cd lecture_sl/slides/all
 
-make most
+make slides
 ```
 
-This does not copy the `lecture_sl.pdf` file to `slides-pdf` yet, but `make all` would.
+This does not copy the `lecture_sl.pdf` file to `slides-pdf` yet, but `make release` would.
 
 **Important**: For lectures like I2ML and SL, the `all`-slideset produces a PDF that is too large (>35MB) and breaks Overleaf integration.
 In these cases the PDF must be moved manually to the Google Drive SLDS folder (e.g. `Teaching/I2ML/slides_website` for I2ML and SL). Create a "view only" public share link to the course website where appropriate (see [here for I2ML and SL](https://github.com/slds-lmu/i2ml/blob/main/content/chapters/00_all/_index.md?plain=1))
@@ -160,7 +162,7 @@ Alternatively, to create 4:3 slides (without margin):
 lecheck compile -l sl --preclean --pdf-copy
 
 cd lecture_sl/slides/all
-make most-nomargin
+make slides-nomargin
 ```
 
 Please note that this `all` slideset merely aggregates the existing PDFs, so if you want to change the margin setting you have to rerender *all* slides in the lecture (e.g. via `lecheck compile -l i2ml --preclean --no-margin` for all of I2ML)
@@ -169,9 +171,14 @@ Please note that this `all` slideset merely aggregates the existing PDFs, so if 
 
 (Note from LB: this is a piece of leftover documentation that needs to be properly incorporated somewhere?)
 
-If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
+If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. 
+To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
+
+- Run `make slides` and then `make check-files-unsed`
+
+- Manually:
   1. Make sure you are in the folder that contains the `.tex`-files.
-  2. Run `make most`, which re-compiles all `.pdf`-files while creating a log of what files were used.
+  2. Run `make slides`, which re-compiles all `.pdf`-files while creating a log of what files were used.
   3. Run `../../scripts/check_files_used.sh figure unused slides-*.tex` to list all files in the `figure/`-folder that are unused.
   4. Do the same for the `figure_man/`-folder: `../../scripts/check_files_used.sh figure_man unused slides-*.tex`.
   5. Remove the unused files from git. The easiest way to do this is to use `git rm <file>`, but you can also delete the file first and then "add the deletion": `rm <file>` followed by `git add <the file that was deleted>`. You can then commit.
