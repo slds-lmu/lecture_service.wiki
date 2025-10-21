@@ -1,5 +1,3 @@
-# Lecture Service Setup Guide for Windows with WSL
-
 This guide provides step-by-step instructions for setting up the lecture service environment on Windows using WSL (Windows Subsystem for Linux).
 
 ## Prerequisites
