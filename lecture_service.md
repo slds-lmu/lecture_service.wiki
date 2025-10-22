@@ -1,4 +1,7 @@
-The service repo where you probably found this wiki.
+> [!IMPORTANT]  
+> Setting up the service repo locally is mostly **optional**.
+> If your goal is only to work on and compile slides or exercises, the the service repo can help you by installing the necessary LaTeX packages.
+> You need to set up the service repo locally if you plan on doing work *across multiple lectures at once*, or if you want to perform "DevOpsy" tasks. 
 
 To set it up, start by cloning it locally:
 
@@ -73,7 +76,7 @@ The service repo has grown additional functionality apart from slide-related thi
 
 ### Counting Files
 
-A separate quarto file can be rendered to count all files per directories in lecture folders.
+A separate RMarkdown file can be rendered to count all files per directories in lecture folders.
 If you have not set up this repository already, run:
 
 ```sh
@@ -83,7 +86,7 @@ make install-service
 And then render the report:
 
 ```
-quarto render file_counts.qmd
+rmarkdown::render("file_counts.Rmd")
 ```
 
 
