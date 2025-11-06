@@ -74,10 +74,10 @@ Each slideset starts with a preamble and a title slide, looking approximately li
 
 - Use descriptive and concise titles, the title is part of the content, don't repeat if not really necessary,
   don't mindlessly copy-paste titles
-- Nearly all slides, if possible, should be "flat itemize" lists; so sometimes you want like 2 separated "blocks" of 
+- Nearly all slides, if possible, should be "flat itemize" lists; so sometimes you want like 2 separated "blocks" of
   item-lists, but items can be separated with `\vfill` and `\spacer`, you can even have "block titles" by using `\item[Foo Bar]`, this creates
   an entry without the bullet point, [see also the Overleaf docs](https://www.overleaf.com/learn/latex/Lists).
-- Nearly all slides should use `framei`, maybe if needed `frame2`, those are custom environments, see docs below
+- Nearly all slides should use `framei`, maybe if needed `framev`, those are custom environments, see docs below
 - For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
 - Dont use framebreak, create new frames
 - Animations: avoid `only`, `pause`, etc. - most cases can be solved as follows:
@@ -136,19 +136,30 @@ Demo files to see the macros in action in [the demo lecture](https://github.com/
 
 Within these, `\vfill` or `\spacer` should be used if needed to create vertical alignment.
 
-### Image helpers (`\image{L, R, C}`)
+### Image helpers (`\image{L, R, C}` and `\imageFixed`)
 
 Image helpers wrap `\includegraphics` and use `\textwidth` as default width with scaling relative to that
 
 - `\image{file.png}`: Full-width image --- does not do any positional alignment like centering for maximum flexibility & compatibility with other environments
-- `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth` 
-- `\image[0.5][CITEKEY / URL]{file.png}`: Inserts a `Source: \sourceref{CITEKEY / URL}` underneath (see `\sourceref` docs below) 
+- `\image[0.5]{file.png}`: Image is scaled to 50% of `\textwidth`
+- `\image[0.5][CITEKEY / URL]{file.png}`: Inserts a `Source: \sourceref{CITEKEY / URL}` underneath (see `\sourceref` docs below)
 - What is used is autodetected ("http://" part from the URL)
-- If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`. 
+- If the src is provided, you need to set the scale arg as well, e.g., `\image[1][CITEKEY]{file.png}`.
 - Using a URL for a source is most natural, you can use a CITEKEY from the bibtex file as "source" but do NOT add bibtex entries which are ONLY image-sources, the references.bib is strictly for a list of "further reading" material
 - If `CITEKEY` is misspecified and not found in `references.bib`, there likely will _not_ be an informative error message!
 - Variants for other horizontal alignments are: `\imageC`, `\imageL` and `\imageR`, with the same args for centered, left and right
 - You nearly always want `\imageC`
+
+#### `\imageFixed` for absolute positioning
+
+For placing images at absolute coordinates (e.g., in animations to avoid "jumping"):
+
+- `\imageFixed{x}{y}[width][CITEKEY/URL]{file.png}`: Places image at absolute position (x, y) from top-left corner
+- Coordinates can be lengths like `2cm` or relative like `0.1\paperwidth`
+- Width is optional (default 1.0 relative to `\textwidth`)
+- Attribution works the same as other image macros
+- Example: `\imageFixed{0cm}{4cm}[0.5]{figure/example.pdf}` places a half-width image at the top-left
+- See section "Positioning in animations with fixed coordinates" below for more details
 
 ### `\itemize` helpers with spacing and font size control
 
@@ -167,23 +178,33 @@ They are grouped by item separation, with font size being an optional argument:
 
 ### Custom `frame` environments
 
-- `frame2` is like `frame` but has an argument for font size on this frame only
-- This also affects nested environments (`itemize`, `splitV`)
+#### `framev` environment
 
+- `framev` is like `frame` but supports key-value options for font size and alignment
+- This also affects nested environments (`itemize`, `splitV`)
+- **Prefer the explicit key-value syntax** `[fs=small]` over the older `[small]` for clarity
 
 ```tex
-\begin{frame2}[small]{Example with Small Font Size}
+\begin{framev}[fs=small]{Example with Small Font Size}
   This entire frame uses the small font size.
-  
+
   \begin{itemize}
     \item All items in this list will also use the small font size
   \end{itemize}
-\end{frame2}
+\end{framev}
 ```
 
-- `framei` environment wraps the custom itemize environments to allow frames consisting only of `itemize` with font size / spacing control:
-  - `fs` controls font sizer
-  - `sep` control separation
+- Supported options:
+  - `fs`: Font size (`small`, `tiny`, `footnotesize`, `large`, `normal`)
+  - `align`: Vertical alignment (`top`/`t`, `center`/`c`, `bottom`/`b`)
+- Example with alignment: `\begin{framev}[fs=small,align=top]{Title}`
+
+#### `framei` environment
+
+- `framei` environment wraps the custom itemize environments to allow frames consisting only of `itemize` with font size, spacing, and alignment control:
+  - `fs` controls font size
+  - `sep` controls separation (`S` for small, `M` for medium, `L` for large, `F` for fill)
+  - `align` controls vertical alignment (`top`/`t`, `center`/`c`, `bottom`/`b`)
 
 ```latex
 \begin{framei}[fs=small,sep=S]{framei Environment Example}
@@ -191,6 +212,9 @@ They are grouped by item separation, with font size being an optional argument:
   \item bar
 \end{framei}
 ```
+
+- Example with alignment: `\begin{framei}[fs=small,sep=S,align=top]{Title}`
+- All options are optional and can be combined as needed
 
 ### Citations (`\sourceref` and `\furtherreading`)
 
@@ -235,20 +259,45 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 
 - Example: Three consecutive slides show variations of the same image
 - Goal: In each slide, the images are placed at the exact same position so slide transitions avoid "jumping" images
-- Solution: Using the [`textpos`](https://www.liverpool.ac.uk/~maryrees/posterproduction/textpos.pdf) package to place images at absolute coordinates
-- Example derived from `lecture_sl/slides/gaussian-processes/slides-gp-covariance.tex`:
+- **Recommended solution**: Use the `\imageFixed` macro (preferred for simplicity)
+- **Alternative solution**: Using the [`textpos`](https://www.liverpool.ac.uk/~maryrees/posterproduction/textpos.pdf) package directly
+
+#### Using `\imageFixed` (recommended)
 
 ```tex
 \begin{framei}{matérn kernel}
 \item Foo
 \item bar
-\begin{textblock*}{\linewidth}(0cm,4cm) 
+\imageFixed{0cm}{4cm}[1]{figure/cov_funs/cov_matern.pdf}
+\end{framei}
+
+\begin{framei}{exponential kernel}
+\item Foo
+\item bar
+\imageFixed{0cm}{4cm}[1]{figure/cov_funs/cov_exponential.pdf}
+\end{framei}
+```
+
+- `\imageFixed{x}{y}[width]{file}` places the image at coordinates (x, y) from top-left corner
+- Width is relative to `\textwidth` (default 1.0)
+- Coordinates can use lengths (`2cm`) or relative units (`0.1\paperwidth`)
+- Attribution is supported: `\imageFixed{0cm}{4cm}[1][CITEKEY]{file.pdf}`
+
+#### Using `textpos` directly (alternative)
+
+Example derived from `lecture_sl/slides/gaussian-processes/slides-gp-covariance.tex`:
+
+```tex
+\begin{framei}{matérn kernel}
+\item Foo
+\item bar
+\begin{textblock*}{\linewidth}(0cm,4cm)
 \image[1]{figure/cov_funs/cov_exponential.pdf}
 \end{textblock*}
 \end{framei}
 
 \begin{framei}{exponential kernel}
-\item Foo 
+\item Foo
 \item bar
 \begin{textblock*}{\linewidth}(0cm,4cm)
 \image[1]{figure/cov_funs/cov_exponential.pdf}
@@ -256,7 +305,7 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 \end{framei}
 ```
 
-- Image is placed at coordinates (0cm, 4cm) starting from top left corder
+- Image is placed at coordinates (0cm, 4cm) starting from top left corner
 - `\image` is used to insert image (full width `[1]`) (centering with \imageC does not work!)
 - Coordinates will need to be trial-and-errored and need to be consistent across frames obviously
   - Possibly useful: Coordinates `(0.1\linewidth,4cm)` would horizontally center image leaving 10% of the textwidth at either side
@@ -334,11 +383,11 @@ In **rare cases** where code has to be on a slide, use the following `frame` opt
 \begin{frame}[fragile,c]{Verbatim content}
 
 \begin{verbatim}
-some code here 
+some code here
 \end{verbatim}
 
 \end{frame}
 ```
 
-- You **can not** use `framei` or `frame2` with `fragile` unfortunately.
+- You **can not** use `framei` or `framev` with `fragile` unfortunately.
 - You are free to use any other custom environment or macro (`itemizeXY`, `\imageC`, ...) on a slide with verbatim content

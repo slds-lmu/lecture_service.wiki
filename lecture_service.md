@@ -62,7 +62,7 @@ So don't change them locally.
 
 * preamble_slides.tex, preamble_exercises.tex, preamble_cheatsheets.tex: Latex preamble files, included in the respective 3 latex file groups, setting up latex packages, etc.
 
-* frame2.sty, framei.sty, image.sty, splitV.sty, customitemize.sty: These are all files defining the latex helper macros.
+* framev.sty, framei.sty, image.sty, splitV.sty, customitemize.sty: These are all files defining the latex helper macros.
 
 * beamerposter.sty: For the cheatsheets
 
