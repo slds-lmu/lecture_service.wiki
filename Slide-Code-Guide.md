@@ -50,7 +50,7 @@
   If you can produce the main parts of a plot with vistool, then simply have to add a few extra ggplot layers, do that.
 - Use `ggplot2` as a default, nearly always
 - For some plots, it might be ok to use "plots from packages" or "base R plots", but only do that if necessary
-- Plots are saved at the end of a file, to `../figure/`
+- Plots are saved at the end of a file, to `../figure/` (see rule for filenames above)
 - Try to make plot and axis labels somewhat consistent and large enough.
   Look in other parts of the chunk, or even the chapter.             
   Very often, we have things like "MSE" or so on the axis, use one form for this. 
@@ -64,6 +64,6 @@
 - For ML examples, use `mlr3`. 
 - Especially for some form of "multiple model benchmark", "param tuning" or "param sweeps", etc. 
 - For some things, directly calling into the package of the learner can be simpler, but if code becomes longer and mlr3 shortens it, use `mlr3`
-- Simulation studies are often more difficult than one things, and the devil is the details. We don't want wrong results on slides, 
+- Simulation studies are often more difficult than one things, and the devil is in the details. We don't want wrong results on slides, 
   actively ask for and ensure a review with your supervisor (BB, LB, GC, etc.)
  
