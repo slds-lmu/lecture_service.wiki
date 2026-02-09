@@ -169,9 +169,12 @@ Please note that this `all` slideset merely aggregates the existing PDFs, so if 
 
 ## Finding Unused Files
 
-(Note from LB: this is a piece of leftover documentation that needs to be properly incorporated somewhere?)
+See the [Slide Reproducibility and Unused Files](Slide-reproducibility-and-unused-files) wiki page for a comprehensive guide on identifying unused figures, unused scripts, and verifying script reproducibility using the `lese` audit tools.
 
-If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files. 
+<details>
+<summary>Legacy approach (before `lese` audit tools)</summary>
+
+If you replace graphics with new files with a different file name, or if you remove slides with graphics in them, then make sure that you remove unused files.
 To check if there are unused files in a `figure/` or `figure_man/`-folder, do the following:
 
 - Run `make slides` and then `make check-files-unsed`
@@ -183,6 +186,8 @@ To check if there are unused files in a `figure/` or `figure_man/`-folder, do th
   4. Do the same for the `figure_man/`-folder: `../../scripts/check_files_used.sh figure_man unused slides-*.tex`.
   5. Remove the unused files from git. The easiest way to do this is to use `git rm <file>`, but you can also delete the file first and then "add the deletion": `rm <file>` followed by `git add <the file that was deleted>`. You can then commit.
   6. If you find that you deleted a file that should not have been deleted, you can retrieve it from the git history: [through the command line](https://stackoverflow.com/questions/7203515/how-to-find-a-deleted-file-in-the-project-commit-history) or by browsing the GitHub git history.
+
+</details>
   
 ## Comparison to `slides-pdf` files (WIP)
 
@@ -201,5 +206,3 @@ In rare circumstances it can be necessary to visually compare slides as they are
 - The compiled `.pdf` is git-ignored by default in `./slides/<chapter>/`
 
 **Release** the compiled PDF by copying it to `./slides-pdf` with the other final PDFs.
-
-
