@@ -99,9 +99,9 @@ make audit     # auto-detects .fls, uses them for robust detection
 
 ## Identifying Unused Figures
 
-**Goal:** Find figures in `figure/` that are not referenced by any slide `.tex` file.
+**Goal:** Find figures in `figure/` or `figure_man/` that are not referenced by any slide `.tex` file.
 
-No scripts need to run -- this is a static cross-reference check between files on disk and slide references.
+No scripts need to run -- this is a static cross-reference check between files on disk and slide references. Both `figure/` (script-generated) and `figure_man/` (manually created) directories are audited.
 
 From the **chapter directory**:
 
@@ -113,20 +113,18 @@ From the **lecture root** (all chapters):
 
 ```sh
 make audit
-```yes
+```
 
-In the generated HTML, orphaned figures show up as rows with a red cross in the "Used by slide" column.
+In the generated HTML, orphaned figures show up as rows with a red cross in the "Used by slide" column. The `figure/` and `figure_man/` directories are shown in separate tables.
 
 ### What to do with orphaned figures
 
 - If the figure is truly unused, delete it and its generating script (if any):
   ```sh
   git rm slides/<chapter>/figure/<unused-figure>.png
+  git rm slides/<chapter>/figure_man/<unused-figure>.png
   ```
 - If the figure _should_ be used, add it to the appropriate slide
-
-> [!NOTE]
-> Only references to `figure/` are tracked. Manually created figures in `figure_man/` are not part of this audit.
 
 ## Identifying Unused Scripts
 
