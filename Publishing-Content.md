@@ -7,7 +7,7 @@ The general structure should follow
 
 ## Slides
 
-- Finalized slides are compiled via `make release` in each `lecture_XYZ/<topic>/` directory
+- Finalized slides are compiled via `make release` in each `lecture_XYZ/<chapter>/` directory
 - This recompiles and copies the PDF files to `lecture_XYZ/slides-pdf`.
 
 In the respective course website, these PDFs are linked (e.g. https://github.com/slds-lmu/i2ml/blob/313d360c4f9d0279431ac959910111fe6f3a5517/content/chapters/04_evaluation/04-04-test.md?plain=1#L15).

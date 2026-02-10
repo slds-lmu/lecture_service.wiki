@@ -16,7 +16,7 @@
 **Slides** are located at
 
 ```
-lecture_XYZ/slides/<topic>/<slide-name>.tex
+lecture_XYZ/slides/<chapter>/<slide-name>.tex
 ```
 
 where `<slide-name>` starts with `slide-` or `slide01-` and is also often referred to as a "chunk".
@@ -24,13 +24,13 @@ where `<slide-name>` starts with `slide-` or `slide01-` and is also often referr
 **Figures** are created either manually and live in
 
 ```
-slides/<topic>/figure_man/
+slides/<chapter>/figure_man/
 ```
 
 or created with an R script in
 
 ```
-slides/<topic>/rsrc/
+slides/<chapter>/rsrc/
 ```
 
 with the outputs located in
@@ -229,8 +229,8 @@ There are two macros for different contexts, both create differrent-looking clic
 
 Keep in mind that:
 
-- `CITEKEY` **must** be all-caps and a cite-key defined in an accompanying `slides/<topic>/references.bib`
-- Each `lecture_XYZ/slides/<topic>` subfolder has it's own `references.bib`
+- `CITEKEY` **must** be all-caps and a cite-key defined in an accompanying `slides/<chapter>/references.bib`
+- Each `lecture_XYZ/slides/<chapter>` subfolder has it's own `references.bib`
 - Note that `CITEKEY` is not directly verified, so if you misspecify it you will get an uninformative error message!
 - In `references.bib`, only add most relevant information
 - Do not add e.g. `note = {Accessed: 2024-11-17}`

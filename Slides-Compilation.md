@@ -3,12 +3,12 @@ Here we focus on technical details relevant for slide compilation.
 There are different approaches to slide compilation depending on the context, so we'll focus on different use cases:
 
 1) You are working on the slide content and want to preview your work
-2) You want to compile all slides in a given topic chunk
+2) You want to compile all slides in a given chapter chunk
 3) You want to compile every slide in the lecture to update the "all" slideset.
 
 For the sake of clarity, slide hierarchies are denoted as such:
 
-`lecture_XYZ/slides/<topic>/<slide-name>.tex`
+`lecture_XYZ/slides/<chapter>/<slide-name>.tex`
 
 In general, slides _can_ be worked on on Overleaf where compilation is trivial, but this documentation focuses on local compilation.
 
@@ -61,10 +61,10 @@ lecture_service
 
 There are essentially two ways of compiling slides: 
 
-- The Makefile with each `lecture_XYZ/slides/<topic>/` directory
+- The Makefile with each `lecture_XYZ/slides/<chapter>/` directory
 - The new [`lecheck`](https://github.com/slds-lmu/lecture_service/wiki/lecheck-cli) command-line tool provided in the [lecture_service](https://github.com/slds-lmu/lecture_service/wiki/lecture_service) package.
   - Pros
-    - Can be used for an an entire lecture, a topic, or a single `.tex` file with one command
+    - Can be used for an an entire lecture, a chapter, or a single `.tex` file with one command
     - Less verbose output, only shows one line per file and whether it compiled or not
     - If there's an error it tries to extract the salient error message from the log file
   - Cons
@@ -82,7 +82,7 @@ As of early 2025, both are valid, but to reduce duplication we may prefer one wa
 - A `lecture_XYZ/slides/tex.mk` file used is symlinked as `Makefile` in all chapter subdirectories 
 - Used to render files for which the source has changed
 - Common workflows: 
-  - Iteration: Edit `.tex` file of a chunk and then call `make slides` in the `slides/<topic>` directory
+  - Iteration: Edit `.tex` file of a chunk and then call `make slides` in the `slides/<chapter>` directory
   - Release: `make release` to compile slides and literature list and copy PDFs to `/slides-pdf/`
 
 Running `make` will produce the list of currently supported make targets:
@@ -141,7 +141,7 @@ lecheck compile -l sl --preclean --pdf-copy
 
 This compiles one-by one, emitting errors if they come up. Add `--background` to skip any error reporting and speed up the process.
 
-(Alternatively by run `make slides` in each topic subfolder.)
+(Alternatively by run `make slides` in each chapter subfolder.)
 
 Afterwards the special `slides/all` slide set containing all slides combined can be compiled manually using the regular `Makefile`:
 
