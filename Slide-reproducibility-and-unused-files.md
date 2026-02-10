@@ -1,3 +1,6 @@
+> [!WARNING]
+> This functionality is under active development on the [`figure-repro`](https://github.com/slds-lmu/lecture_service/tree/figure-repro) branch and not yet rolled out to lectures. Makefile targets and R functions described here may change before the final release.
+
 Tools to audit the **script > figure > slide** dependency chain within a lecture chapter. This helps keep lectures clean and reproducible by answering:
 
 - Which figures in `figure/` or `figure_man/` are not used by any slide?
@@ -8,7 +11,7 @@ Tools to audit the **script > figure > slide** dependency chain within a lecture
 
 ## Prerequisites
 
-Install the `lese` package from the [lecture_service](https://github.com/slds-lmu/lecture_service) repository. 
+Install the `lese` package from the [lecture_service](https://github.com/slds-lmu/lecture_service) repository.
 
 Directly from GitHub:
 
@@ -16,17 +19,17 @@ Directly from GitHub:
 pak::pak("slds-lmu/lecture_service")
 ```
 
-Or from within `lecture_service/` if you have it locally:
+Or via Make from the **lecture root** (e.g. `lecture_i2ml/`):
 
-```r
-pak::local_install()
+```sh
+make install-lese
 ```
 
 ## Quick Start
 
-### Single chapter 
+### Single chapter
 
-The most common workflow is auditing the chapter you're working on. From the **chapter directory** (e.g. `lecture_i2ml/slides/evaluation/`):
+From the **chapter directory** (e.g. `lecture_i2ml/slides/evaluation/`):
 
 ```sh
 # Compile slides first (recommended -- enables robust .fls-based figure detection)
@@ -39,40 +42,36 @@ make audit
 make audit run=true
 ```
 
-### Running scripts from rsrc/
+### All chapters (HTML report)
+
+From the **lecture root** (e.g. `lecture_i2ml/`):
+
+```sh
+make audit                # static audit
+make audit run=true       # includes script execution
+```
+
+This renders `chapter_audit.html` with an overview table, consolidated missing packages, and per-chapter details.
+
+### Managing script dependencies
 
 From the **rsrc directory** (e.g. `lecture_i2ml/slides/evaluation/rsrc/`):
 
 ```sh
-# Check and install missing R package dependencies
-make deps
-
-# Run all R scripts in isolated subprocesses
-make
-
-# Increase timeout for long-running scripts (default: 300s)
-make all timeout=600
+make deps                 # check which R packages are missing
+make install-deps         # install missing packages via pak
 ```
 
-Each script runs in its own `callr` subprocess with the working directory set to `rsrc/`, so scripts are isolated from each other and failures are reported immediately without stopping the rest.
+### Running scripts
 
-### All chapters (HTML report)
-
-From the **lecture root directory** (e.g. `lecture_i2ml/`):
+From the **rsrc directory**:
 
 ```sh
-# Static audit (no script execution)
-make audit
-
-# Full audit including script execution
-make audit run=true
+make                      # run all .R scripts in isolated subprocesses
+make all timeout=600      # increase timeout for long-running scripts (default: 300s)
 ```
 
-This renders an HTML report `chapter_audit.html` into the lecture directory with:
-
-- An **overview table** summarizing all chapters (script/figure counts, orphaned/missing figures, missing packages)
-- A consolidated **missing packages** section with a single install command
-- **Per-chapter details** with figure usage tables, missing figures, and (if `run=true`) script execution results
+Each script runs in its own `callr` subprocess with the working directory set to `rsrc/`, so scripts are isolated from each other and failures don't stop the rest.
 
 ## Figure Detection Methods
 
@@ -83,164 +82,112 @@ The audit needs to determine which figures each slide references. There are two 
 | **regex** | Parses `.tex` source for `\includegraphics`, `\image*`, `\imageFixed` | Fast, no compilation needed                        | Misses dynamic paths (e.g. `\foreach` loops) |
 | **fls**   | Reads `.fls` recorder files produced by `latexmk`                     | Captures every file the TeX engine actually opened | Requires prior `make slides`                 |
 
-The default is `method=auto`: if `.fls` files exist for all slides in a chapter, use them; otherwise fall back to regex. You can force a method explicitly:
+The default is `method=auto`: if `.fls` files exist for all slides in a chapter, use them; otherwise fall back to regex. You can force a method:
 
 ```sh
 make audit method=fls     # error if .fls files missing
 make audit method=regex   # always use regex
 ```
 
-**Recommendation:** Run `make slides` before `make audit` for best results:
+**Recommendation:** Run `make slides` before `make audit` for best results. The `.fls` method is more accurate because it reflects what LaTeX actually reads during compilation.
 
-```sh
-make slides    # compiles slides, generates .fls files
-make audit     # auto-detects .fls, uses them for robust detection
-```
+### Why a figure may appear orphaned even though it's in a .tex file
 
-## Identifying Unused Figures
+With `.fls`-based detection (the default after `make slides`), the audit reports what LaTeX **actually read** during compilation. A figure can appear orphaned despite being referenced in the `.tex` source if:
 
-**Goal:** Find figures in `figure/` or `figure_man/` that are not referenced by any slide `.tex` file.
+- **Commented out:** The `\includegraphics` line is preceded by `%`, e.g. `%\includegraphics{figure/foo.png}`. This is correct — commented-out references are intentionally unused.
+- **Inside a disabled conditional:** The reference is inside `\iffalse...\fi`, `\if0...\fi`, or a similar TeX conditional that prevents evaluation. The figure path exists in the source but LaTeX never processes it.
+- **Stale `.fls` files:** The `.fls` file was generated from an older version of the `.tex` source. Re-run `make slides` to regenerate fresh `.fls` files.
 
-No scripts need to run -- this is a static cross-reference check between files on disk and slide references. Both `figure/` (script-generated) and `figure_man/` (manually created) directories are audited.
+The **regex** method (`method=regex`) would detect all of these since it only looks at raw text, but it cannot distinguish active from inactive code.
 
-From the **chapter directory**:
+If you see an unexpected orphan, check the `.tex` source for comments or conditionals around the reference.
 
-```sh
-make audit
-```
+## Understanding Audit Results
 
-From the **lecture root** (all chapters):
+### Orphaned figures
 
-```sh
-make audit
-```
+Figures in `figure/` or `figure_man/` not referenced by any slide. Both directories are audited separately.
 
-In the generated HTML, orphaned figures show up as rows with a red cross in the "Used by slide" column. The `figure/` and `figure_man/` directories are shown in separate tables.
-
-### What to do with orphaned figures
-
-- If the figure is truly unused, delete it and its generating script (if any):
+What to do:
+- If truly unused, delete the figure (and its generating script if any):
   ```sh
   git rm slides/<chapter>/figure/<unused-figure>.png
-  git rm slides/<chapter>/figure_man/<unused-figure>.png
   ```
 - If the figure _should_ be used, add it to the appropriate slide
 
-## Identifying Unused Scripts
+### Missing figures
 
-**Goal:** Find scripts in `rsrc/` that produce no figure used by any slide.
+Figures referenced by a slide but not present on disk. Usually means a script hasn't been run yet, or the figure was accidentally deleted.
 
-This requires running the scripts (`run=true`), because the audit needs to know which figures each script produces. It works by snapshotting `figure/` before and after each script runs, detecting new or modified files.
+What to do:
+- Run the scripts: `make audit run=true` (or `make` from rsrc/)
+- If the reference is stale, remove it from the slide
 
-From the **chapter directory**:
+### Orphaned scripts
 
-```sh
-make audit run=true
-```
+Scripts in `rsrc/` that produce no figure used by any slide. Only detected with `run=true`, since the audit needs to track which figures each script produces (by snapshotting `figure/` before and after execution).
 
-From the **lecture root** (all chapters):
-
-```sh
-make audit run=true
-```
-
-The report shows orphaned scripts in a dedicated table per chapter.
-
-### What to do with orphaned scripts
-
-- Verify the script is truly not needed. It may produce intermediate data rather than figures, in which case it's expected to appear as "orphaned"
-- If the script _is_ genuinely unused, remove it:
+What to do:
+- Verify the script is truly not needed — it may produce intermediate data rather than figures, in which case it's expected to appear as "orphaned"
+- If genuinely unused:
   ```sh
   git rm slides/<chapter>/rsrc/<unused-script>.R
   ```
 
-## Running Scripts to Check Reproducibility
+### Missing packages
 
-**Goal:** Run all R scripts to verify they still execute without errors and produce the expected figures.
+R packages required by scripts but not installed. Detected statically by scanning for `library()`, `require()`, and `pkg::fn` calls.
 
-Each script is executed in an isolated R subprocess (via `callr`) with the working directory set to `rsrc/`. Scripts must be self-contained.
+What to do:
 
-### Running from rsrc/
+- From the rsrc directory: `make install-deps`
+- The HTML report consolidates missing packages across all chapters with a single install command
 
-The simplest way to run all scripts for a chapter:
+Note that indirect dependencies are not detected automatically (e.g. `farff` can be required by `OpenML` but is not automatically installed with `OpenML`) 
 
-```sh
-cd slides/<chapter>/rsrc/
-make
-```
-
-This runs every `.R` script in the directory and reports success/failure, elapsed time, and produced figures for each.
-
-To increase the timeout for long-running simulations:
-
-```sh
-make all timeout=600
-```
-
-### Running via audit
-
-To run scripts as part of the full audit (which also identifies orphaned scripts and figures):
-
-```sh
-# From chapter directory
-make audit run=true
-
-# From lecture root (all chapters)
-make audit run=true
-```
-
-The HTML report shows a per-chapter table with status, execution time, produced figures, and error messages for failed scripts.
-
-### Handling Missing Packages
-
-Before running scripts, check and install missing dependencies. From the **rsrc directory**:
-
-```sh
-make deps
-```
-
-This statically analyzes all scripts for `library()`, `require()`, and `pkg::fn` calls, reports which packages are missing, and offers to install them.
-
-The audit also detects missing packages automatically. The HTML report consolidates these across all chapters with a single install command.
-
-### Handling Script Failures
+### Script failures
 
 Common reasons for script failures:
 
-1. **Missing packages** -- install them with `make deps` in rsrc/, then re-run
-2. **Missing data files** -- some scripts depend on data that must be generated first. Check if there's a specific execution order
-3. **Timeout** -- the default is 300 seconds (5 minutes). Increase with `timeout=600`
-4. **Path assumptions** -- scripts should assume the working directory is `rsrc/`. Paths like `../figure/` are expected to work. See the [Slide Code Guide](Slide-Code-Guide) for conventions
+1. **Missing packages** — install with `make install-deps` in rsrc/
+2. **Missing data files** — some scripts depend on data generated by other scripts; check execution order
+3. **Timeout** — default is 300s (5 min), increase with `make all timeout=600`
+4. **Path assumptions** — scripts should assume the working directory is `rsrc/`. Paths like `../figure/` are expected to work. See the [Slide Code Guide](Slide-Code-Guide) for conventions
 
-## Makefile Targets Summary
+## Makefile Targets Reference
 
 ### Chapter directory (`slides/<chapter>/`)
 
-| Target                  | Description                                              |
-| ----------------------- | -------------------------------------------------------- |
-| `make audit`            | Static audit: orphaned/missing figures, missing packages |
-| `make audit run=true`   | Full audit including script execution                    |
-| `make audit method=fls` | Force .fls-based figure detection                        |
+| Target                    | Description                                              |
+| ------------------------- | -------------------------------------------------------- |
+| `make slides`             | Compile slides (generates .fls files for audit)          |
+| `make audit`              | Static audit: orphaned/missing figures, missing packages |
+| `make audit run=true`     | Full audit including script execution                    |
+| `make audit method=fls`   | Force .fls-based figure detection                        |
+| `make audit method=regex` | Force regex-based figure detection                       |
 
 ### Script directory (`slides/<chapter>/rsrc/`)
 
-| Target                 | Description                                      |
-| ---------------------- | ------------------------------------------------ |
-| `make` or `make all`   | Run all .R scripts in isolated subprocesses      |
-| `make all timeout=600` | Run all scripts with custom timeout              |
-| `make deps`            | Check and install missing R package dependencies |
+| Target                 | Description                                 |
+| ---------------------- | ------------------------------------------- |
+| `make` or `make all`   | Run all .R scripts in isolated subprocesses |
+| `make all timeout=600` | Run scripts with custom timeout             |
+| `make deps`            | Check which R packages are missing          |
+| `make install-deps`    | Install missing R packages via pak          |
 
 ### Lecture root (`lecture_<name>/`)
 
-| Target                  | Description                                        |
-| ----------------------- | -------------------------------------------------- |
-| `make audit`            | Render HTML audit report for all chapters          |
-| `make audit run=true`   | Full audit with script execution for all chapters  |
-| `make audit method=fls` | Force .fls-based figure detection for all chapters |
+| Target                    | Description                                        |
+| ------------------------- | -------------------------------------------------- |
+| `make audit`              | Render HTML audit report for all chapters          |
+| `make audit run=true`     | Full audit with script execution for all chapters  |
+| `make audit method=fls`   | Force .fls-based figure detection for all chapters |
+| `make audit method=regex` | Force regex-based figure detection                 |
 
 ## R Functions (for interactive use)
 
-The Makefile targets wrap functions from the `lese` R package. These can be useful for interactive exploration or scripting:
+The Makefile targets wrap functions from the `lese` R package:
 
 | Function                 | Purpose                                                   |
 | ------------------------ | --------------------------------------------------------- |
