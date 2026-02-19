@@ -1,6 +1,3 @@
-> [!WARNING]
-> This functionality is under active development on the [`figure-repro`](https://github.com/slds-lmu/lecture_service/tree/figure-repro) branch and not yet rolled out to lectures. Makefile targets and R functions described here may change before the final release.
-
 Tools to audit the **script > figure > slide** dependency chain within a lecture chapter. This helps keep lectures clean and reproducible by answering:
 
 - Which figures in `figure/` or `figure_man/` are not used by any slide?
