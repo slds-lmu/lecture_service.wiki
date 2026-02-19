@@ -5,8 +5,6 @@ Tools to audit the **script > figure > slide** dependency chain within a lecture
 
 - Which figures in `figure/` or `figure_man/` are not used by any slide?
 - Which figures are referenced by slides but don't exist on disk?
-- Do all R scripts in `rsrc/` still run successfully?
-- Which scripts produce figures that no slide actually uses?
 - Which R packages are needed but not installed?
 
 ## Prerequisites
@@ -37,9 +35,6 @@ make slides
 
 # Audit: identify orphaned/missing figures, check script dependencies
 make audit
-
-# Full audit including script execution
-make audit run=true
 ```
 
 ### All chapters (HTML report)
@@ -47,8 +42,7 @@ make audit run=true
 From the **lecture root** (e.g. `lecture_i2ml/`):
 
 ```sh
-make audit                # static audit
-make audit run=true       # includes script execution
+make audit
 ```
 
 This renders `chapter_audit.html` with an overview table, consolidated missing packages, and per-chapter details.
@@ -72,6 +66,32 @@ make all timeout=600      # increase timeout for long-running scripts (default: 
 ```
 
 Each script runs in its own `callr` subprocess with the working directory set to `rsrc/`, so scripts are isolated from each other and failures don't stop the rest.
+
+### End-to-end reproducibility check
+
+From the **chapter directory**:
+
+```sh
+make check-repro
+```
+
+This runs a full reproducibility validation:
+
+1. **Deletes** all generated figures in `figure/` (preserves `attic/`)
+2. **Runs** all `rsrc/` scripts to regenerate figures
+3. **Compiles** slides to verify everything still works
+
+Use this to verify that `rsrc/` scripts alone can reproduce all figures needed for slide compilation, without relying on checked-in figures.
+
+### Cleaning up orphaned figures
+
+From the **chapter directory**:
+
+```sh
+make clean-orphaned-figures
+```
+
+Deletes figures in `figure/` and `figure_man/` that are not referenced by any slide. Figures in `attic/` are never deleted. Since figures are git-tracked, this is easily reversible with `git checkout`.
 
 ## Figure Detection Methods
 
@@ -107,10 +127,11 @@ If you see an unexpected orphan, check the `.tex` source for comments or conditi
 
 ### Orphaned figures
 
-Figures in `figure/` or `figure_man/` not referenced by any slide. Both directories are audited separately.
+Figures in `figure/` or `figure_man/` not referenced by any slide. Both directories are audited separately. Figures in `attic/` subdirectories are listed separately as informational — they are intentionally "parked" and not flagged as problems.
 
 What to do:
-- If truly unused, delete the figure (and its generating script if any):
+- Bulk-delete orphaned figures: `make clean-orphaned-figures`
+- Or delete individually:
   ```sh
   git rm slides/<chapter>/figure/<unused-figure>.png
   ```
@@ -121,19 +142,8 @@ What to do:
 Figures referenced by a slide but not present on disk. Usually means a script hasn't been run yet, or the figure was accidentally deleted.
 
 What to do:
-- Run the scripts: `make audit run=true` (or `make` from rsrc/)
+- Run the scripts from rsrc/: `cd rsrc && make`
 - If the reference is stale, remove it from the slide
-
-### Orphaned scripts
-
-Scripts in `rsrc/` that produce no figure used by any slide. Only detected with `run=true`, since the audit needs to track which figures each script produces (by snapshotting `figure/` before and after execution).
-
-What to do:
-- Verify the script is truly not needed — it may produce intermediate data rather than figures, in which case it's expected to appear as "orphaned"
-- If genuinely unused:
-  ```sh
-  git rm slides/<chapter>/rsrc/<unused-script>.R
-  ```
 
 ### Missing packages
 
@@ -144,7 +154,7 @@ What to do:
 - From the rsrc directory: `make install-deps`
 - The HTML report consolidates missing packages across all chapters with a single install command
 
-Note that indirect dependencies are not detected automatically (e.g. `farff` can be required by `OpenML` but is not automatically installed with `OpenML`) 
+Note that indirect dependencies are not detected automatically (e.g. `farff` can be required by `OpenML` but is not automatically installed with `OpenML`)
 
 ### Script failures
 
@@ -159,13 +169,14 @@ Common reasons for script failures:
 
 ### Chapter directory (`slides/<chapter>/`)
 
-| Target                    | Description                                              |
-| ------------------------- | -------------------------------------------------------- |
-| `make slides`             | Compile slides (generates .fls files for audit)          |
-| `make audit`              | Static audit: orphaned/missing figures, missing packages |
-| `make audit run=true`     | Full audit including script execution                    |
-| `make audit method=fls`   | Force .fls-based figure detection                        |
-| `make audit method=regex` | Force regex-based figure detection                       |
+| Target                       | Description                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| `make slides`                | Compile slides (generates .fls files for audit)                               |
+| `make audit`                 | Audit: orphaned/missing figures, missing packages                             |
+| `make audit method=fls`      | Force .fls-based figure detection                                             |
+| `make audit method=regex`    | Force regex-based figure detection                                            |
+| `make clean-orphaned-figures`| Delete orphaned figures in `figure/` and `figure_man/` (preserves `attic/`)   |
+| `make check-repro`           | End-to-end: delete `figure/`, run scripts, compile slides                     |
 
 ### Script directory (`slides/<chapter>/rsrc/`)
 
@@ -178,25 +189,25 @@ Common reasons for script failures:
 
 ### Lecture root (`lecture_<name>/`)
 
-| Target                    | Description                                        |
-| ------------------------- | -------------------------------------------------- |
-| `make audit`              | Render HTML audit report for all chapters          |
-| `make audit run=true`     | Full audit with script execution for all chapters  |
-| `make audit method=fls`   | Force .fls-based figure detection for all chapters |
-| `make audit method=regex` | Force regex-based figure detection                 |
+| Target                       | Description                                        |
+| ---------------------------- | -------------------------------------------------- |
+| `make audit`                 | Render HTML audit report for all chapters           |
+| `make audit method=fls`      | Force .fls-based figure detection for all chapters  |
+| `make audit method=regex`    | Force regex-based figure detection                  |
 
 ## R Functions (for interactive use)
 
 The Makefile targets wrap functions from the `lese` R package:
 
-| Function                 | Purpose                                                   |
-| ------------------------ | --------------------------------------------------------- |
-| `audit_chapter()`        | Audit a single chapter (returns a list with results)      |
-| `render_chapter_audit()` | Render HTML audit report for all chapters                 |
-| `run_chapter_scripts()`  | Run all scripts in a chapter, track produced figures      |
-| `run_script()`           | Run a single R script in an isolated subprocess           |
-| `check_script_deps()`    | Check/install missing package dependencies for a chapter  |
-| `extract_script_deps()`  | Extract package names from script files (static analysis) |
-| `parse_slide_figures()`  | Extract figure references from a `.tex` file              |
+| Function                    | Purpose                                                   |
+| --------------------------- | --------------------------------------------------------- |
+| `audit_chapter()`           | Audit a single chapter (returns a list with results)      |
+| `render_chapter_audit()`    | Render HTML audit report for all chapters                 |
+| `clean_orphaned_figures()`  | Delete orphaned figures (dry run by default)               |
+| `run_chapter_scripts()`     | Run all scripts in a chapter, track produced figures      |
+| `run_script()`              | Run a single R script in an isolated subprocess           |
+| `check_script_deps()`       | Check/install missing package dependencies for a chapter  |
+| `extract_script_deps()`     | Extract package names from script files (static analysis) |
+| `parse_slide_figures()`     | Extract figure references from a `.tex` file              |
 
 All functions accept a `lecture_dir` parameter defaulting to the current directory. When working from within a lecture repo (e.g. `lecture_i2ml/`), the defaults work without configuration.
