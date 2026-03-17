@@ -96,7 +96,7 @@ The audit needs to determine which figures each slide references. There are two 
 
 | Method    | How it works                                                          | Pros                                               | Cons                                         |
 | --------- | --------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------- |
-| **regex** | Parses `.tex` source for `\includegraphics`, `\image*`, `\imageFixed` | Fast, no compilation needed                        | Misses dynamic paths (e.g. `\foreach` loops) |
+| **regex** | Parses `.tex` source for `\includegraphics`, `\image*`, `\imageFixed`, and `\titlemeta` | Fast, no compilation needed                        | Misses dynamic paths (e.g. `\foreach` loops) |
 | **fls**   | Reads `.fls` recorder files produced by `latexmk`                     | Captures every file the TeX engine actually opened | Requires prior `make slides`                 |
 
 The default is `method=auto`: if `.fls` files exist for all slides in a chapter, use them; otherwise fall back to regex. You can force a method:
