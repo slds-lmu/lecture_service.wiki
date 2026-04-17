@@ -2,13 +2,13 @@
 ## Global Rules
 
 - Slides are modular and should represent about 15-20 minutes of material and be moderately self-contained.
-- Write SHORT, PRECISE sentences. If the sentence if ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
+- Write SHORT, PRECISE sentences. If the sentence is ROUGHLY grammatically correct, that's fine. A slide is NOT a paper.
 - You can abbreviate words (mainly technical terms) if an intelligent person can guess the abbreviation.
 - Don't put code on the slides: 
   - The theory is orthogonal to issues of implementation (in theory)
   - Code is left strictly for exercises/ practice sessions.
 - Outdated content which is commented out and _clearly, obviously_ no longer relevant should be removed (when in doubt, ask).
-- Avoid indendation in most cases
+- Avoid indentation in most cases
 - When working on slides on Overleaf, adhere to rules described in [Overleaf-and-GitHub-Integration](https://github.com/slds-lmu/lecture_service/wiki/Overleaf-and-GitHub-Integration)
 
 ## File Structure
@@ -79,7 +79,7 @@ Each slideset starts with a preamble and a title slide, looking approximately li
   an entry without the bullet point, [see also the Overleaf docs](https://www.overleaf.com/learn/latex/Lists).
 - Nearly all slides should use `framei`, maybe if needed `framev`, those are custom environments, see docs below
 - For verbatim slides we unfortunately still need `\begin{frame}[fragile]`
-- Dont use framebreak, create new frames
+- Don't use framebreak, create new frames
 - Animations: avoid `only`, `pause`, etc. - most cases can be solved as follows:
   - `\foreach \i [count=\idx from 1] in {10, 20, 30}`: gives you counters `i` $\in \{10, 20, 30\}$ and `idx` $\in \{1, 2, 3\}$
   - Use like, e.g., `myfigure_\i_points.pdf`
@@ -218,7 +218,7 @@ They are grouped by item separation, with font size being an optional argument:
 
 ### Citations (`\sourceref` and `\furtherreading`)
 
-There are two macros for different contexts, both create differrent-looking clickable beamer-buttons:
+There are two macros for different contexts, both create different-looking clickable beamer-buttons:
 
 - `\furtherreading{CITEKEY}`: Declare "this is a useful reference, look at it"
   - `CITEKEY` must be in `references.bib` and must have a `url` field for the button to link to
@@ -231,7 +231,7 @@ Keep in mind that:
 
 - `CITEKEY` **must** be all-caps and a cite-key defined in an accompanying `slides/<chapter>/references.bib`
 - Each `lecture_XYZ/slides/<chapter>` subfolder has it's own `references.bib`
-- Note that `CITEKEY` is not directly verified, so if you misspecify it you will get an uninformative error message!
+- Note that `CITEKEY` is not directly verified, so if you mispecify it you will get an uninformative error message!
 - In `references.bib`, only add most relevant information
 - Do not add e.g. `note = {Accessed: 2024-11-17}`
 
@@ -241,7 +241,7 @@ Keep in mind that:
 <summary>Technical note</summary>
 The preamble is set up such that package `biblatex` is only loaded if a `references.bib` is detected to avoid spurious errors.   
 Note that the `biber` command must be available in `$PATH` / by `latexmk` for this to work.  
-This should be the case ofr a normal LaTeX installation, but debugging is hard.
+This should be the case of a normal LaTeX installation, but debugging is hard.
 </details>
 
 ## Figures
