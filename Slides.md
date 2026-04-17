@@ -260,7 +260,8 @@ This should be the case ofr a normal LaTeX installation, but debugging is hard.
 - Example: Three consecutive slides show variations of the same image
 - Goal: In each slide, the images are placed at the exact same position so slide transitions avoid "jumping" images
 - **Recommended solution**: Use the `\imageFixed` macro (preferred for simplicity)
-- **Alternative solution**: Using the [`textpos`](https://www.liverpool.ac.uk/~maryrees/posterproduction/textpos.pdf) package directly
+- **Alternative solution**: Using the [`textpos`](https://www.liverpool.ac.uk/~maryrees/posterproduction/textpos.pdf) package directly.
+- For text *below* animations, use `\imageFixed` for the figure, and a `textblock*` environment for placing the text.
 
 #### Using `\imageFixed` (recommended)
 
