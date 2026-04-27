@@ -5,7 +5,7 @@ Recommended tools:
 * [Nougat](https://github.com/facebookresearch/nougat): Nougat is good for math-heavy documents, as it produces Markdown with editable LaTeX formatted math. *However, it does **not** extract figures.*
 * [MinerU](https://github.com/opendatalab/MinerU): Good for longer, structurally complex PDFs. It can output Markdown and JSON, preserve reading order, remove common artifacts such as headers/footers and extract figures. *However, it also extracts formulae (!) and tables as image assets.*
 
-#### Combining `nougat` and `MinerU`
+## Combining `nougat` and `MinerU`
 
 For math-heavy PDFs with (many) important figures, it may be worth combining the two:
 
@@ -15,7 +15,7 @@ For math-heavy PDFs with (many) important figures, it may be worth combining the
 
 3. Stitch the two outputs together (i.e., let an LLM stich them together). Keep the `nougat` Markdown as the text source, then insert the extracted images before the matching `Figure X.Y:` captions.
 
-#### Example
+## Example
 
 ```bash
 nougat path/to/book.pdf -o nougat-output/ # Convert PDF text/math
