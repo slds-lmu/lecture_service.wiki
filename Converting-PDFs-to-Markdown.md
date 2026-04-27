@@ -15,7 +15,7 @@ For math-heavy PDFs with (many) important figures, it may be worth combining the
 
 3. Stitch the two outputs together (i.e., let an LLM stich them together). Keep the `nougat` Markdown as the text source, then insert the extracted images before the matching `Figure X.Y:` captions.
 
-#### Example:
+#### Example
 
 ```bash
 nougat path/to/book.pdf -o nougat-output/ # Convert PDF text/math
