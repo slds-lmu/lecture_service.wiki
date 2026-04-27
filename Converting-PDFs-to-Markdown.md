@@ -2,8 +2,8 @@ For extracting text from book or paper PDFs into Markdown, use dedicated PDF-to-
 
 Recommended tools:
 
-* [Nougat](https://github.com/facebookresearch/nougat): Nougat is good for math-heavy documents, as it produces Markdown with editable LaTeX formatted math. *However, it does **not** extract figures.*
-* [MinerU](https://github.com/opendatalab/MinerU): Good for longer, structurally complex PDFs. It can output Markdown and JSON, preserve reading order, remove common artifacts such as headers/footers and extract figures. *However, it also extracts formulae (!) and tables as image assets.*
+* [`nougat`](https://github.com/facebookresearch/nougat): Good for math-heavy documents, as it produces Markdown with editable LaTeX formatted math. *However, it does **not** extract figures.*
+* [`MinerU`](https://github.com/opendatalab/MinerU): Good for longer, structurally complex PDFs. It can output Markdown and JSON, preserve reading order, remove common artifacts such as headers/footers and extract figures. *However, it also extracts formulae (!) and tables as image assets.*
 
 ## Combining `nougat` and `MinerU`
 
