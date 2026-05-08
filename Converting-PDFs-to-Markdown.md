@@ -23,7 +23,7 @@ Notes:
 * `--table true` keeps table parsing enabled. MinerU generally writes tables as HTML in the Markdown.
 * Use the `hybrid-auto-engine` backend for the best results (if possible, requires a modern GPU, best to just try it if unsure). `-b pipeline` is a lower-resource fallback that can run CPU-only, but produces noticeably worse results.
 
-#### Cleaning up MinerU's output
+## Cleaning up MinerU's output
 
 MinerU writes nested output folders and keeps many intermediate files.
 To prune an existing output folder in place, use something like:
