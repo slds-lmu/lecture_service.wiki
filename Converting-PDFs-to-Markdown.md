@@ -1,5 +1,3 @@
-### Converting book PDFs to Markdown
-
 When preparing source material (book or paper PDFs) for LLM assistance, use dedicated PDF-to-Markdown tools instead of manually copying.
 
 We recommend [MinerU](https://github.com/opendatalab/MinerU).
