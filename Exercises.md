@@ -51,8 +51,6 @@ Exercises are organized chapter-wise and implemented in quarto (which you need t
 Compiling the exercises should be done via the **Makefile**.
   - Remove auxiliary files by running `make clean` from within the corresponding folder.
   - Use case 1: you want to **compile a single** exercise. Run `quarto render exercise.qmd --to html` (HTML) or `quarto render exercise.qmd --to pdf` (PDF), possibly adding `--profile=solution` if you want solutions to be included. :warning: Always pass `--to` explicitly. Which format you get without it depends on how your Quarto version merges the document metadata (which declares `format: pdf` for the PDF preamble) with `_quarto.yml` -- without `--to html` you may end up with a PDF.
-    - 1a: the above command renders to **HTML**.
-    - 1b: adding `--to=pdf` renders to **PDF**.
   - Use case 2: you want to **compile all** exercises in a folder.
     - 2a: use `make exhtml` (w/o solutions, rendered to `exercise_ex.html`) or `make solhtml` (incl. solutions, rendered to `exercise.html`). :warning: The solution HTML keeps the plain file name because the course website links to it.
     - 2b: use `make expdf` (w/o solutions) or `make solpdf` (incl. solutions). The resulting PDFs will be suffixed with `_ex.pdf` or `_all.pdf`.
